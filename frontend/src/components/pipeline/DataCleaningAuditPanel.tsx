@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { SurfaceCard } from '@/components/common/SurfaceCard';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { cleaningAudit } from '@/data';
+import { preprocessingBundle } from '@/data/completion/preprocessing';
 import { formatInteger } from '@/utils/formatters';
 import {
   ShieldCheck,
@@ -19,6 +20,7 @@ export const DataCleaningAuditPanel: React.FC = () => {
 
   const { summary, removals_breakdown, categorical_missingness, deduplication_audit, cleaning_pipeline_stages } =
     cleaningAudit;
+  const { exactAudit, quality } = preprocessingBundle;
 
   return (
     <SurfaceCard variant="default" id="cleaning-audit" className="p-6 sm:p-8 mb-8">
@@ -208,16 +210,27 @@ export const DataCleaningAuditPanel: React.FC = () => {
 
             {showDeduplicationDetails && (
               <div className="mt-3 pt-3 border-t border-hairline/60 text-xs text-text-secondary space-y-2 font-sans">
+                <div className="p-2.5 rounded bg-accent-emerald/10 border border-accent-emerald/30 font-mono text-[11px]">
+                  <span className="text-accent-emerald block text-[10px] font-bold uppercase">
+                    Full-Corpus Phase 6 Exact Audit (Post-Midterm Verification):
+                  </span>
+                  <span className="font-bold text-text-primary">
+                    {formatInteger(quality.rows)} rows × {exactAudit.columns.length} columns ·{' '}
+                    <span className="text-accent-emerald">
+                      {exactAudit.duplicate_groups} duplicate groups ({exactAudit.extra_rows} extra rows) in {exactAudit.seconds}s
+                    </span>
+                  </span>
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-[11px]">
                   <div className="p-2 rounded bg-surface border border-hairline">
-                    <span className="text-text-subtle block text-[10px]">Sample A (1% Random Sample):</span>
+                    <span className="text-text-subtle block text-[10px]">Historical Sample A (1% Random Sample):</span>
                     <span className="font-bold text-text-primary">
                       {formatInteger(deduplication_audit.random_1pct_sample_size || 424129)} events ·{' '}
                       <span className="text-accent-emerald">{deduplication_audit.random_1pct_duplicates_found || 0} duplicates (0.00%)</span>
                     </span>
                   </div>
                   <div className="p-2 rounded bg-surface border border-hairline">
-                    <span className="text-text-subtle block text-[10px]">Sample B (1M Contiguous Block):</span>
+                    <span className="text-text-subtle block text-[10px]">Historical Sample B (1M Contiguous Block):</span>
                     <span className="font-bold text-text-primary">
                       {formatInteger(deduplication_audit.sample_audit_size)} events ·{' '}
                       <span className="text-accent-emerald">

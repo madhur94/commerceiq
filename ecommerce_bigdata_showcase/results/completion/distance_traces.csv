@@ -1,0 +1,9 @@
+metric,operands,value,unit
+L1 Manhattan,"(5,5), (9,8)",7.0,distance
+L2 Euclidean,"(5,5), (9,8)",5.0,distance
+L-inf Chebyshev,"(5,5), (9,8)",4.0,distance
+Jaccard,"10111, 10011",0.25,proportion
+Angular cosine,"00111, 10011",48.1896851042214,degrees
+Hamming,"10101, 10011",2.0,positions
+Levenshtein,"abcde, bcduve",3.0,edits
+Insert/delete only,"abcde, bcduve",3.0,edits

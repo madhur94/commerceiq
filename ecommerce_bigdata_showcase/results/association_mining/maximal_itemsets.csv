@@ -1,0 +1,60 @@
+items,frequency,support
+country_yard | electronics,613,0.0015139278896141584
+country_yard | kids,471,0.0011632300750542717
+appliances | country_yard,798,0.0019708229297097854
+construction | country_yard,1042,0.0025734304420521256
+accessories | sport,1047,0.002585778956649305
+computers | stationery,573,0.0014151397728367255
+appliances | medicine,715,0.001765837587396612
+electronics | medicine,458,0.001131123937101606
+accessories | construction | electronics,735,0.0018152316457853285
+accessories | apparel | appliances,745,0.0018399286749796867
+accessories | apparel | electronics,1850,0.004568950400956269
+accessories | appliances | construction,865,0.002136293025311985
+apparel | appliances | construction,862,0.002128883916553678
+apparel | construction | electronics,1168,0.002884613009901039
+computers | electronics | kids,1288,0.0031809773602333377
+appliances | auto | furniture,620,0.001531215810050209
+accessories | appliances | furniture,533,0.0013163516560592927
+accessories | computers | electronics,2320,0.005729710773091105
+apparel | electronics | sport,787,0.0019436561975959912
+construction | electronics | sport,446,0.0011014875020683762
+apparel | electronics | kids,1209,0.0029858708295979076
+construction | electronics | kids,613,0.0015139278896141584
+electronics | kids | sport,1034,0.002553672818696639
+accessories | apparel | furniture,453,0.0011187754225044269
+auto | electronics | furniture,1244,0.0030723104317781614
+apparel | appliances | auto,606,0.0014966399691781075
+apparel | auto | electronics,2285,0.0056432711709108515
+electronics | furniture | sport,604,0.0014917005633392358
+electronics | furniture | kids,1371,0.0033859627025465107
+computers | electronics | sport,1012,0.002499339354469051
+furniture | kids | sport,459,0.0011335936400210418
+computers | furniture | kids,550,0.0013583366056897017
+appliances | electronics | sport,1145,0.002827809842754015
+appliances | electronics | kids,2064,0.005097466825715534
+auto | electronics | kids,619,0.0015287461071307733
+appliances | computers | kids,588,0.0014521853166282628
+appliances | construction | kids,630,0.0015559128392445673
+auto | electronics | sport,739,0.0018251104574630718
+appliances | kids | sport,463,0.0011434724516987851
+appliances | auto | sport,424,0.0010471540378407882
+computers | construction | furniture,469,0.0011582906692154
+apparel | furniture | kids,1011,0.002496869651549615
+accessories | auto | construction,641,0.0015830795713583613
+accessories | apparel | computers,443,0.0010940783933100688
+accessories | appliances | computers,650,0.0016053068976332836
+appliances | furniture | kids,1229,0.003035264887986624
+apparel | appliances | kids,700,0.0017287920436050747
+apparel | computers | furniture,861,0.002126414213634242
+apparel | construction | furniture,462,0.0011410027487793494
+accessories | electronics | kids,427,0.0010545631465990956
+accessories | electronics | furniture,721,0.001780655804913227
+appliances | auto | computers | electronics,441,0.0010891389874711972
+appliances | computers | construction | electronics,559,0.001380563931964624
+appliances | auto | construction | electronics,459,0.0011335936400210418
+apparel | appliances | computers | electronics,472,0.0011656997779737074
+apparel | appliances | electronics | furniture,572,0.0014126700699172896
+appliances | computers | electronics | furniture,688,0.001699155608571845
+appliances | construction | electronics | furniture,453,0.0011187754225044269
+accessories | appliances | auto | electronics,517,0.0012768364093483195

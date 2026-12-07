@@ -1,0 +1,28 @@
+{
+  "rows": 42349874,
+  "nonpositive_prices": 0,
+  "purchase_events": 742773,
+  "revenue": 229933212.63,
+  "unknown_category": 13475214,
+  "first_timestamp_utc": "2019-10-01 00:00:00",
+  "last_timestamp_utc": "2019-10-31 23:59:59",
+  "input": "hdfs:///ecommerce/processed/ecommerce_oct_2019_phase6",
+  "columns": [
+    "event_time",
+    "event_type",
+    "product_id",
+    "category_id",
+    "main_category",
+    "brand",
+    "price",
+    "price_log",
+    "user_id",
+    "user_session",
+    "event_date",
+    "event_hour",
+    "day_of_week",
+    "event_month",
+    "is_purchase",
+    "revenue"
+  ]
+}

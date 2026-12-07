@@ -9,9 +9,15 @@
     "record_count": 42448764,
     "byte_size": "5.6 GB",
     "transformation_description": "Raw uncompressed streaming clickstream logs ingested into distributed HDFS cluster across 13 partitions.",
-    "input_dependencies": ["External eCommerce Web/Mobile Telemetry Stream"],
-    "output_dependencies": ["ART-02"],
-    "related_views": ["/data-pipeline"],
+    "input_dependencies": [
+      "External eCommerce Web/Mobile Telemetry Stream"
+    ],
+    "output_dependencies": [
+      "ART-02"
+    ],
+    "related_views": [
+      "/data-pipeline"
+    ],
     "verification_status": "baseline",
     "known_caveats": [
       "Contains 68,673 zero/negative prices",
@@ -29,9 +35,27 @@
     "record_count": 42349874,
     "byte_size": "1.4 GB",
     "transformation_description": "Cleaned Parquet dataset generated via distributed PySpark filtering of non-positive prices and unsegregated anomalies.",
-    "input_dependencies": ["ART-01"],
-    "output_dependencies": ["ART-03", "ART-04", "ART-05", "ART-06", "ART-07", "ART-08", "ART-09", "ART-10", "ART-11", "ART-12", "ART-13", "ART-14"],
-    "related_views": ["/data-explorer", "/data-pipeline"],
+    "input_dependencies": [
+      "ART-01"
+    ],
+    "output_dependencies": [
+      "ART-03",
+      "ART-04",
+      "ART-05",
+      "ART-06",
+      "ART-07",
+      "ART-08",
+      "ART-09",
+      "ART-10",
+      "ART-11",
+      "ART-12",
+      "ART-13",
+      "ART-14"
+    ],
+    "related_views": [
+      "/data-explorer",
+      "/data-pipeline"
+    ],
     "verification_status": "verified",
     "known_caveats": [
       "Retains 99.767% of raw volume (98,890 rows removed)",
@@ -48,9 +72,18 @@
     "record_count": 3,
     "byte_size": "63 bytes",
     "transformation_description": "PySpark group-by aggregation counting total occurrences of view (40,708,807), cart (898,294), and purchase (742,773) events.",
-    "input_dependencies": ["ART-02"],
-    "output_dependencies": ["CommerceIQ Overview KPI", "Event Funnel Chart"],
-    "related_views": ["/overview", "/sales-intelligence", "/data-pipeline"],
+    "input_dependencies": [
+      "ART-02"
+    ],
+    "output_dependencies": [
+      "CommerceIQ Overview KPI",
+      "Event Funnel Chart"
+    ],
+    "related_views": [
+      "/overview",
+      "/sales-intelligence",
+      "/data-pipeline"
+    ],
     "verification_status": "verified",
     "known_caveats": [
       "Reflects raw event counts, not session-level or user-level conversion probabilities"
@@ -66,9 +99,17 @@
     "record_count": 24,
     "byte_size": "290 bytes",
     "transformation_description": "Distributed hourly extraction from UTC timestamps summing all 42,349,874 cleaned events across hours 0 through 23.",
-    "input_dependencies": ["ART-02"],
-    "output_dependencies": ["Hourly Decoupling Chart", "Overview Activity Timeline"],
-    "related_views": ["/overview", "/sales-intelligence"],
+    "input_dependencies": [
+      "ART-02"
+    ],
+    "output_dependencies": [
+      "Hourly Decoupling Chart",
+      "Overview Activity Timeline"
+    ],
+    "related_views": [
+      "/overview",
+      "/sales-intelligence"
+    ],
     "verification_status": "verified",
     "known_caveats": [
       "All hours represent UTC timestamps; peak at 21:00 UTC corresponds to local evening peak in primary consumer timezones"
@@ -84,9 +125,16 @@
     "record_count": 24,
     "byte_size": "508 bytes",
     "transformation_description": "Distributed aggregation filtering purchase events and summing gross revenue across 24 UTC hourly bins, totaling 229,933,212.63 units.",
-    "input_dependencies": ["ART-02"],
-    "output_dependencies": ["Hourly Decoupling Chart", "Sales Intelligence Hero"],
-    "related_views": ["/sales-intelligence"],
+    "input_dependencies": [
+      "ART-02"
+    ],
+    "output_dependencies": [
+      "Hourly Decoupling Chart",
+      "Sales Intelligence Hero"
+    ],
+    "related_views": [
+      "/sales-intelligence"
+    ],
     "verification_status": "verified",
     "known_caveats": [
       "Reveals temporal decoupling: peak revenue occurs at 14:00 UTC whereas peak browsing activity occurs at 21:00 UTC"
@@ -102,9 +150,17 @@
     "record_count": 14,
     "byte_size": "600 bytes",
     "transformation_description": "Distributed group-by on primary taxonomy prefix summing purchase events and transaction value across 14 top-level categories.",
-    "input_dependencies": ["ART-02"],
-    "output_dependencies": ["Category Revenue Chart", "Category-Brand Treemap"],
-    "related_views": ["/sales-intelligence", "/data-explorer"],
+    "input_dependencies": [
+      "ART-02"
+    ],
+    "output_dependencies": [
+      "Category Revenue Chart",
+      "Category-Brand Treemap"
+    ],
+    "related_views": [
+      "/sales-intelligence",
+      "/data-explorer"
+    ],
     "verification_status": "verified",
     "known_caveats": [
       "Electronics dominates platform GMV (166.4M units, 72.38% share)",
@@ -121,9 +177,17 @@
     "record_count": 1986,
     "byte_size": "50.5 kB",
     "transformation_description": "Full brand rollup across 1,985 named commercial brands plus 1 unbranded aggregation row, detailing purchases and total revenue.",
-    "input_dependencies": ["ART-02"],
-    "output_dependencies": ["Brand Pareto Chart", "Top Brands Table"],
-    "related_views": ["/sales-intelligence", "/data-explorer"],
+    "input_dependencies": [
+      "ART-02"
+    ],
+    "output_dependencies": [
+      "Brand Pareto Chart",
+      "Top Brands Table"
+    ],
+    "related_views": [
+      "/sales-intelligence",
+      "/data-explorer"
+    ],
     "verification_status": "verified",
     "known_caveats": [
       "Contains 1,985 named commercial brands + 1 unbranded event aggregation row = 1,986 records total",
@@ -140,9 +204,16 @@
     "record_count": 32,
     "byte_size": "1.2 kB",
     "transformation_description": "Aggregated daily purchase events and revenue for October 1 through November 1, 2019.",
-    "input_dependencies": ["ART-02"],
-    "output_dependencies": ["Daily Revenue Area Chart", "Sales Intelligence Timeseries"],
-    "related_views": ["/sales-intelligence"],
+    "input_dependencies": [
+      "ART-02"
+    ],
+    "output_dependencies": [
+      "Daily Revenue Area Chart",
+      "Sales Intelligence Timeseries"
+    ],
+    "related_views": [
+      "/sales-intelligence"
+    ],
     "verification_status": "verified",
     "known_caveats": [
       "November 1 record represents a partial UTC logging day before dataset cutoff (8,065 purchases)"
@@ -158,9 +229,15 @@
     "record_count": 7,
     "byte_size": "278 bytes",
     "transformation_description": "Aggregated purchase counts and revenues rolled up by day-of-week (Monday through Sunday).",
-    "input_dependencies": ["ART-02"],
-    "output_dependencies": ["Weekday Activity Chart"],
-    "related_views": ["/sales-intelligence"],
+    "input_dependencies": [
+      "ART-02"
+    ],
+    "output_dependencies": [
+      "Weekday Activity Chart"
+    ],
+    "related_views": [
+      "/sales-intelligence"
+    ],
     "verification_status": "verified",
     "known_caveats": [
       "October 2019 calendar includes 5 Tuesdays, 5 Wednesdays, and 5 Thursdays vs 4 for other weekdays"
@@ -176,9 +253,16 @@
     "record_count": 5,
     "byte_size": "145 bytes",
     "transformation_description": "Binned user event counts across 5 activity brackets (1-5, 6-10, 11-20, 21-50, >50 events) covering all 3,021,435 distinct users.",
-    "input_dependencies": ["ART-02"],
-    "output_dependencies": ["Activity Tiers Panel", "Customer Intelligence Section D"],
-    "related_views": ["/customer-intelligence"],
+    "input_dependencies": [
+      "ART-02"
+    ],
+    "output_dependencies": [
+      "Activity Tiers Panel",
+      "Customer Intelligence Section D"
+    ],
+    "related_views": [
+      "/customer-intelligence"
+    ],
     "verification_status": "verified",
     "known_caveats": [
       "55.23% of all users fall in the 1-5 events bracket, exhibiting massive long-tail casual browsing"
@@ -194,9 +278,17 @@
     "record_count": 7,
     "byte_size": "272 bytes",
     "transformation_description": "Categorization of purchase volume and gross revenue across 7 monetary price bands (0-50, 50-100, 100-250, 250-500, 500-1000, 1000-2000, >2000 units).",
-    "input_dependencies": ["ART-02"],
-    "output_dependencies": ["Price Bracket Chart", "Data Explorer Price Distribution"],
-    "related_views": ["/sales-intelligence", "/data-explorer"],
+    "input_dependencies": [
+      "ART-02"
+    ],
+    "output_dependencies": [
+      "Price Bracket Chart",
+      "Data Explorer Price Distribution"
+    ],
+    "related_views": [
+      "/sales-intelligence",
+      "/data-explorer"
+    ],
     "verification_status": "verified",
     "known_caveats": [
       "The 500-1000 unit bracket captures the largest single share of revenue (70.1M units, 30.5%) driven by smartphones"
@@ -212,9 +304,17 @@
     "record_count": 10,
     "byte_size": "435 bytes",
     "transformation_description": "Top 10 individual product IDs ranked by gross purchase revenue in October 2019.",
-    "input_dependencies": ["ART-02"],
-    "output_dependencies": ["Sales Intelligence Top Products", "Data Explorer Highlights"],
-    "related_views": ["/sales-intelligence", "/data-explorer"],
+    "input_dependencies": [
+      "ART-02"
+    ],
+    "output_dependencies": [
+      "Sales Intelligence Top Products",
+      "Data Explorer Highlights"
+    ],
+    "related_views": [
+      "/sales-intelligence",
+      "/data-explorer"
+    ],
     "verification_status": "verified",
     "known_caveats": [
       "Top product generated 12,404,835.95 units across 12,541 purchases"
@@ -230,9 +330,16 @@
     "record_count": 10,
     "byte_size": "439 bytes",
     "transformation_description": "Top 10 individual product IDs ranked by total units purchased.",
-    "input_dependencies": ["ART-02"],
-    "output_dependencies": ["Sales Intelligence Top Products Volume"],
-    "related_views": ["/sales-intelligence", "/data-explorer"],
+    "input_dependencies": [
+      "ART-02"
+    ],
+    "output_dependencies": [
+      "Sales Intelligence Top Products Volume"
+    ],
+    "related_views": [
+      "/sales-intelligence",
+      "/data-explorer"
+    ],
     "verification_status": "verified",
     "known_caveats": [
       "Top product recorded 21,804 purchases generating 5,430,222.72 units"
@@ -248,9 +355,17 @@
     "record_count": 3021435,
     "byte_size": "185 MB",
     "transformation_description": "Synthesized 11 behavioral features per distinct user: total events, views, carts, purchases, revenue, sessions, catalog breadth.",
-    "input_dependencies": ["ART-02"],
-    "output_dependencies": ["ART-15", "ART-16"],
-    "related_views": ["/customer-intelligence", "/ml-insights"],
+    "input_dependencies": [
+      "ART-02"
+    ],
+    "output_dependencies": [
+      "ART-15",
+      "ART-16"
+    ],
+    "related_views": [
+      "/customer-intelligence",
+      "/ml-insights"
+    ],
     "verification_status": "verified",
     "known_caveats": [
       "Includes 1 extreme browsing outlier account (7,429 views, 0 purchases) quarantined in subsequent clustering"
@@ -266,9 +381,17 @@
     "record_count": 7,
     "byte_size": "1.3 kB",
     "transformation_description": "Eigen-decomposition of 11x11 correlation matrix into 7 principal components retaining 95.967% cumulative variance.",
-    "input_dependencies": ["ART-14"],
-    "output_dependencies": ["PcaVarianceChart", "PCA Stepper"],
-    "related_views": ["/customer-intelligence", "/ml-insights"],
+    "input_dependencies": [
+      "ART-14"
+    ],
+    "output_dependencies": [
+      "PcaVarianceChart",
+      "PCA Stepper"
+    ],
+    "related_views": [
+      "/customer-intelligence",
+      "/ml-insights"
+    ],
     "verification_status": "verified",
     "known_caveats": [
       "PC1 (40.71%) and PC2 (17.93%) capture 58.64% of variance; component meanings represent linear factor weights"
@@ -284,9 +407,18 @@
     "record_count": 2,
     "byte_size": "2.6 kB",
     "transformation_description": "K-Means model centroids in business units: Cluster 0 High-Activity Core (250,388 users) vs Cluster 1 Casual Browsers (2,771,046 users).",
-    "input_dependencies": ["ART-14", "ART-15"],
-    "output_dependencies": ["Customer Segment Explorer", "Radar Chart", "Behavioral Lab"],
-    "related_views": ["/customer-intelligence"],
+    "input_dependencies": [
+      "ART-14",
+      "ART-15"
+    ],
+    "output_dependencies": [
+      "Customer Segment Explorer",
+      "Radar Chart",
+      "Behavioral Lab"
+    ],
+    "related_views": [
+      "/customer-intelligence"
+    ],
     "verification_status": "verified",
     "known_caveats": [
       "Selected from 6 sensitivity trials (Silhouette 0.81115); excludes 1 extreme browsing outlier (usr_***849)"
@@ -302,9 +434,17 @@
     "record_count": 159,
     "byte_size": "9.2 kB",
     "transformation_description": "Extracted from 26_category_brand_treemap.html into a clean 159-node hierarchical tree of categories and underlying commercial brands.",
-    "input_dependencies": ["ART-06", "ART-07"],
-    "output_dependencies": ["CategoryBrandTreemapChart"],
-    "related_views": ["/data-pipeline", "/data-explorer"],
+    "input_dependencies": [
+      "ART-06",
+      "ART-07"
+    ],
+    "output_dependencies": [
+      "CategoryBrandTreemapChart"
+    ],
+    "related_views": [
+      "/data-pipeline",
+      "/data-explorer"
+    ],
     "verification_status": "verified",
     "known_caveats": [
       "Captures top brand contributors within major retail categories"
@@ -320,12 +460,189 @@
     "record_count": 100,
     "byte_size": "11.4 kB",
     "transformation_description": "Extracted from 25_product_bubble_chart.html containing top 100 products with purchases, revenue, unique buyers, and average price.",
-    "input_dependencies": ["ART-12", "ART-13"],
-    "output_dependencies": ["ProductBubbleChart"],
-    "related_views": ["/data-pipeline", "/data-explorer"],
+    "input_dependencies": [
+      "ART-12",
+      "ART-13"
+    ],
+    "output_dependencies": [
+      "ProductBubbleChart"
+    ],
+    "related_views": [
+      "/data-pipeline",
+      "/data-explorer"
+    ],
     "verification_status": "verified",
     "known_caveats": [
       "Coordinates represent individual product metrics across October 2019"
+    ]
+  },
+  {
+    "artifact_id": "ART-19",
+    "display_name": "Full Phase 6 Exact Audit & Quality Readback",
+    "source_filename": "exact_audit.json",
+    "storage_path": "results/completion/exact_audit.json",
+    "format": "JSON Audit",
+    "research_phase": "Phase 6: Post-Midterm Verification",
+    "record_count": 42349874,
+    "byte_size": "0.4 kB",
+    "transformation_description": "Full 16-column exact duplicate group check across all 42,349,874 saved Phase 6 Parquet rows (0 duplicate groups, 0 extra rows).",
+    "input_dependencies": [
+      "ART-02"
+    ],
+    "output_dependencies": [
+      "DataCleaningAuditPanel"
+    ],
+    "related_views": [
+      "/data-pipeline"
+    ],
+    "verification_status": "verified",
+    "known_caveats": [
+      "Audits the saved Phase 6 Parquet dataset (differs in scope from historical raw 1% and 1M sample audits)"
+    ]
+  },
+  {
+    "artifact_id": "ART-20",
+    "display_name": "Preprocessing, Haar Wavelet & Session Cube",
+    "source_filename": "preprocessingBundle.json",
+    "storage_path": "results/completion/daily_haar.csv",
+    "format": "Compiled JSON Bundle",
+    "research_phase": "Phase 9: Preprocessing & Reduction",
+    "record_count": 70,
+    "byte_size": "8.2 kB",
+    "transformation_description": "Equal-width/frequency bin smoothing, 25-quantile stem-and-leaf, IQR/log skew checks, 32-day Haar wavelet (8/32 coefficients), and 5x14 weekly session cube.",
+    "input_dependencies": [
+      "ART-02",
+      "ART-04"
+    ],
+    "output_dependencies": [
+      "PreprocessingLabPanel"
+    ],
+    "related_views": [
+      "/data-pipeline"
+    ],
+    "verification_status": "verified",
+    "known_caveats": [
+      "Session cube covers 92,521 chronologically split 1% sampled sessions"
+    ]
+  },
+  {
+    "artifact_id": "ART-21",
+    "display_name": "Purchase-Session Pattern Mining & MinHash/LSH",
+    "source_filename": "patternMiningBundle.json",
+    "storage_path": "results/completion/mining_benchmark.csv",
+    "format": "Compiled JSON Bundle",
+    "research_phase": "Phase 9: Frequent Pattern Mining",
+    "record_count": 483608,
+    "byte_size": "38.5 kB",
+    "transformation_description": "Benchmarks 7 frequent miners (Apriori, FP-Growth, DIC, DHP, Reduction, Eclat, Partitioning), A-Close, Pincer-Search, rules, and 190 MinHash/LSH category pairs.",
+    "input_dependencies": [
+      "ART-02"
+    ],
+    "output_dependencies": [
+      "PatternMiningView"
+    ],
+    "related_views": [
+      "/pattern-mining"
+    ],
+    "verification_status": "verified",
+    "known_caveats": [
+      "Kept explicitly separate from the archived results/association_mining/ run (different basket cohort and thresholds)"
+    ]
+  },
+  {
+    "artifact_id": "ART-22",
+    "display_name": "First-Event Classification Benchmark (12 Models)",
+    "source_filename": "classificationBundle.json",
+    "storage_path": "results/completion/classifier_metrics.csv",
+    "format": "Compiled JSON Bundle",
+    "research_phase": "Phase 9: Supervised Classification",
+    "record_count": 92521,
+    "byte_size": "98.0 kB",
+    "transformation_description": "Chronological Train (56,722) / Valid (18,872) / Test (16,927) benchmark across 12 classifiers with ROC, PR curves, confusion matrices, and CART rules.",
+    "input_dependencies": [
+      "ART-02"
+    ],
+    "output_dependencies": [
+      "MLInsightsView"
+    ],
+    "related_views": [
+      "/ml-insights"
+    ],
+    "verification_status": "verified",
+    "known_caveats": [
+      "Test split positive prevalence is 6.68%; ID3/C4.5/SLIQ are classroom-scale adaptations"
+    ]
+  },
+  {
+    "artifact_id": "ART-23",
+    "display_name": "Evolutionary Computation & MLFF Neural Traces",
+    "source_filename": "evolutionNeuralBundle.json",
+    "storage_path": "results/completion/ga_trace.csv",
+    "format": "Compiled JSON Bundle",
+    "research_phase": "Phase 9: Evolutionary & Neural",
+    "record_count": 124,
+    "byte_size": "6.0 kB",
+    "transformation_description": "Binary GA feature selection & schema survival bounds, EVO-Tree trace, Bucket Brigade LCS (18k steps), 23-16-1 MLFF MSE convergence, 20% pruning, and logic gates.",
+    "input_dependencies": [
+      "ART-22"
+    ],
+    "output_dependencies": [
+      "MLInsightsView"
+    ],
+    "related_views": [
+      "/ml-insights"
+    ],
+    "verification_status": "verified",
+    "known_caveats": [
+      "Neural weight matrices are not exported; MLFF metrics and pruning outcomes are precomputed"
+    ]
+  },
+  {
+    "artifact_id": "ART-24",
+    "display_name": "Sample Clustering, Dendrograms & DBSCAN Grid",
+    "source_filename": "clusteringExtensionBundle.json",
+    "storage_path": "results/completion/cluster_metrics.csv",
+    "format": "Compiled JSON Bundle",
+    "research_phase": "Phase 8 & 9: Sample Clustering",
+    "record_count": 2500,
+    "byte_size": "11.2 kB",
+    "transformation_description": "Comparison of 6 clustering methods on 2,500 sampled users (single/complete/average linkage, divisive, K-Means, DBSCAN grid), truncated dendrograms, and 8 distance fixtures.",
+    "input_dependencies": [
+      "ART-14"
+    ],
+    "output_dependencies": [
+      "SampleClusteringPanel"
+    ],
+    "related_views": [
+      "/customer-intelligence"
+    ],
+    "verification_status": "verified",
+    "known_caveats": [
+      "2,500-user deterministic sample cohort is distinct from the 3,021,434 full-population K=2 model"
+    ]
+  },
+  {
+    "artifact_id": "ART-25",
+    "display_name": "Portable CART & Categorical Naive Bayes Predictor",
+    "source_filename": "predictorModel.json",
+    "storage_path": "results/completion/predictor.json",
+    "format": "JSON Model Artifact",
+    "research_phase": "Phase 10: Client-Side Inference",
+    "record_count": 109,
+    "byte_size": "7.5 kB",
+    "transformation_description": "Portable decision tree (depth 6, 109 nodes) and Laplace Categorical NB parameters verified to 1e-12 numerical parity against Python scoring on 16,927 test sessions.",
+    "input_dependencies": [
+      "ART-22"
+    ],
+    "output_dependencies": [
+      "PurchasePredictorView"
+    ],
+    "related_views": [
+      "/purchase-predictor"
+    ],
+    "verification_status": "verified",
+    "known_caveats": [
+      "Uncalibrated session-level probability estimates (CART ROC AUC 0.631, NB ROC AUC 0.623)"
     ]
   }
 ]

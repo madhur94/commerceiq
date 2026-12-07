@@ -84,13 +84,13 @@ describe('M04: Data Cleaning & Hygiene Audit Invariants', () => {
   });
 });
 
-describe('M04: Typed Data Lineage Registry', () => {
-  it('should register exactly 18 research artifacts with unique IDs', () => {
-    expect(dataLineage).toHaveLength(18);
+describe('M04 + Extension: Typed Data Lineage Registry', () => {
+  it('should register 25 research artifacts with unique IDs (18 baseline + 7 completion)', () => {
+    expect(dataLineage).toHaveLength(25);
 
     const ids = dataLineage.map((a) => a.artifact_id);
     const uniqueIds = new Set(ids);
-    expect(uniqueIds.size).toBe(18);
+    expect(uniqueIds.size).toBe(25);
   });
 
   it('should provide valid paths, formats, and dependencies for all artifacts', () => {
@@ -180,10 +180,12 @@ describe('M04: Interactive Chart Studio Datasets', () => {
   });
 });
 
-describe('M04: Project Methodology Walkthrough', () => {
-  it('should contain 10 sequential methodology steps covering the full lifecycle', () => {
-    expect(projectMethodology).toHaveLength(10);
-    expect(projectMethodology.map((m) => m.step_number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+describe('M04 + Extension: Project Methodology Walkthrough', () => {
+  it('should contain 15 sequential methodology steps covering the full lifecycle', () => {
+    expect(projectMethodology).toHaveLength(15);
+    expect(projectMethodology.map((m) => m.step_number)).toEqual([
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+    ]);
 
     projectMethodology.forEach((step) => {
       expect(step.title).toBeTruthy();
@@ -196,15 +198,12 @@ describe('M04: Project Methodology Walkthrough', () => {
   });
 
   it('should verify 4 of 4 legacy Plotly charts have authentic source files and hierarchy', () => {
-    // 159 nodes in hierarchical category/brand dataset
     expect(categoryBrandTreemap).toHaveLength(159);
     const roots = categoryBrandTreemap.filter((n) => !n.parent || n.parent === '');
     expect(roots).toHaveLength(9);
 
-    // Electronics root should be present with highest value
     const electronics = roots.find((r) => r.id === 'electronics');
     expect(electronics).toBeDefined();
     expect(electronics!.value).toBeGreaterThan(160000000);
   });
 });
-

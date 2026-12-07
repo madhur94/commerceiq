@@ -152,9 +152,9 @@ assertEqual(audit.cleaning_pipeline_stages.length, 5, '5 cleaning pipeline execu
 // 12. Verify Lineage Artifact Registry
 console.log('\nTest Suite 12: Typed Data Lineage Registry Invariants');
 const lineage = loadJSON<any[]>('dataLineage.json');
-assertEqual(lineage.length, 18, '18 typed research artifacts registered');
+assertEqual(lineage.length, 25, '25 typed research artifacts registered (18 baseline + 7 completion)');
 const allHaveIds = lineage.every((item) => item.artifact_id && item.display_name && item.storage_path);
-assertEqual(allHaveIds ? 1 : 0, 1, 'All 18 artifacts contain valid identifiers and paths');
+assertEqual(allHaveIds ? 1 : 0, 1, 'All 25 artifacts contain valid identifiers and paths');
 
 // 13. Verify Research Visualization Gallery
 console.log('\nTest Suite 13: Research Visualization Gallery Inventory');
@@ -179,7 +179,64 @@ console.log('\nTest Suite 15: Product Bubble Matrix & Methodology Walkthrough');
 const bubbleData = loadJSON<any[]>('productBubbleData.json');
 assertEqual(bubbleData.length, 100, '100 top product data points in bubble matrix');
 const methodology = loadJSON<any[]>('projectMethodology.json');
-assertEqual(methodology.length, 10, '10 educational methodology steps in project walkthrough');
+assertEqual(methodology.length, 15, '15 educational methodology steps in project walkthrough');
+
+// 16. Verify Exact Phase 6 Audit & Preprocessing Bundle
+console.log('\nTest Suite 16: Exact Phase 6 Audit & Preprocessing Invariants');
+const prep = loadJSON<any>('completion/preprocessingBundle.json');
+assertEqual(prep.exactAudit.duplicate_groups, 0, 'Exact Phase 6 audit duplicate groups = 0');
+assertEqual(prep.exactAudit.extra_rows, 0, 'Exact Phase 6 audit extra rows = 0');
+assertEqual(prep.quality.rows, metrics.cleaned_records, 'Phase 6 quality rows match cleaned_records');
+assertEqual(prep.quality.nonpositive_prices, 0, 'Phase 6 non-positive prices = 0');
+assertEqual(prep.dailyHaar.length, 32, '32 daily Haar reconstruction points');
+assertEqual(prep.binSmoothing.length, 24, '24 bin smoothing experiments');
+const cubeSessions = prep.sessionCube.reduce((acc: number, row: any) => acc + row.sessions, 0);
+assertEqual(cubeSessions, 92586, 'Session cube sums to 92,586 sampled sessions (including 65 cutoff-crossing)');
+
+// 17. Verify Pattern Mining & Archived Association Separation
+console.log('\nTest Suite 17: Pattern Mining & MinHash/LSH Invariants');
+const mining = loadJSON<any>('completion/patternMiningBundle.json');
+assertEqual(mining.cohort.baskets, 483608, 'Completion purchase basket count = 483,608');
+assertEqual(mining.miningBenchmark.length, 210, '210 benchmark rows (3 fractions x 10 supports x 7 methods)');
+assertEqual(mining.condensedChecks.length, 4, '4 condensed checks thresholds');
+assertEqual(mining.minhashLsh.length, 190, '190 MinHash/LSH pairs');
+assertEqual(mining.archived.associationRules.length, 22, '22 archived association rules kept separate');
+
+// 18. Verify Classification & Cohort Split
+console.log('\nTest Suite 18: Classification Benchmark & Confusion Matrices');
+const cls = loadJSON<any>('completion/classificationBundle.json');
+assertEqual(cls.classifierMetrics.length, 12, '12 evaluated classifiers');
+const testSplit = cls.predictionCohort.find((c: any) => c.split === 'Test');
+assertEqual(testSplit.sessions, 16927, 'Test split sessions = 16,927');
+assertEqual(testSplit.positives, 1130, 'Test split positives = 1,130');
+const allConfusionValid = cls.classifierMetrics.every(
+  (m: any) => m.tn + m.fp + m.fn + m.tp === 16927 && m.fn + m.tp === 1130
+);
+assertEqual(allConfusionValid ? 1 : 0, 1, 'All 12 confusion matrices reconcile to 16,927 test sessions / 1,130 positives');
+
+// 19. Verify Evolution & Neural Bundle
+console.log('\nTest Suite 19: Evolutionary Computation & Neural Network Traces');
+const evo = loadJSON<any>('completion/evolutionNeuralBundle.json');
+assertEqual(evo.gaTrace.length, 12, '12 GA generations');
+assertEqual(evo.gaFeatures.length, 23, '23 GA candidate features');
+assertEqual(evo.gaFeatures.filter((f: any) => f.selected).length, 14, '14 GA selected features');
+assertEqual(evo.neuralTrace.length, 28, '28 MLFF epochs');
+assertEqual(evo.neuralPruning.weights_before, 384, '384 MLFF weights before pruning');
+assertEqual(evo.neuralPruning.weights_after, 307, '307 MLFF weights after 20% pruning');
+assertEqual(evo.logicGates.length, 4, '4 truth-table rows for logic gates');
+
+// 20. Verify Sample Clustering, Truncated Dendrograms & Predictor
+console.log('\nTest Suite 20: Sample Clustering (2,500 Users) & Portable Predictor');
+const clust = loadJSON<any>('completion/clusteringExtensionBundle.json');
+assertEqual(clust.sampleSize, 2500, 'Sample clustering size = 2,500');
+assertEqual(clust.clusterMetrics.length, 6, '6 clustering methods evaluated');
+assertEqual(clust.dbscanGrid.length, 12, '12 DBSCAN grid configurations');
+const dbscanSelected = clust.dbscanGrid.filter((d: any) => d.selected);
+assertEqual(dbscanSelected.length, 1, 'Exactly 1 selected DBSCAN setting');
+assertEqual(clust.truncatedDendrograms.average.members, 2500, 'Average truncated dendrogram root covers all 2,500 users');
+const pred = loadJSON<any>('completion/predictorModel.json');
+assertEqual(pred.feature_names.length, 23, 'Predictor artifact has 23 CART features');
+assertEqual(pred.cart.left.length, 109, 'Predictor CART tree has 109 nodes');
 
 console.log('\n----------------------------------------');
 console.log(`TOTAL ASSERTIONS: ${passedAssertions + failedAssertions}`);

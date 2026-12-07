@@ -20,6 +20,9 @@ import {
   TrendingUp,
   Layers,
   ArrowUpRight,
+  Network,
+  Binary,
+  Calculator,
 } from 'lucide-react';
 import {
   verifiedMetrics,
@@ -39,7 +42,7 @@ export const OverviewView: React.FC = () => {
       <PageHeader
         title="Executive Command Center"
         category="Commerce Intelligence Suite"
-        description="High-velocity behavioral telemetry synthesized from 42,349,874 verified customer events. Grounded in Phase 7 PySpark and HDFS analytical outputs."
+        description="High-velocity behavioral telemetry synthesized from 42,349,874 verified customer events. Grounded in Phase 6/7 PySpark analytics, frequent pattern mining, 12-model classification, and portable CART/Naive Bayes inference."
         badge={<StatusIndicator status="verified" label="Pipeline Grounded" />}
       />
 
@@ -59,9 +62,9 @@ export const OverviewView: React.FC = () => {
           label="Cleaned Event Volume"
           value={formatInteger(verifiedMetrics.cleaned_records)}
           icon={Activity}
-          contextPill="96.1% Views"
+          contextPill="0 Exact Dups"
           contextVariant="brass"
-          footnote="Filtered 98,890 rows (68,673 price ≤ 0 & cleaning adjustments)"
+          footnote="Filtered 98,890 rows; full 16-col Phase 6 audit verified 0 extra rows"
         />
 
         <KpiCard
@@ -281,17 +284,86 @@ export const OverviewView: React.FC = () => {
             to="/customer-intelligence"
             className="mt-6 pt-3 border-t border-hairline/60 flex items-center justify-between text-xs text-brass hover:text-brass-hover font-medium transition-colors"
           >
-            <span>Inspect full cluster profiles & outlier study</span>
+            <span>Inspect full cluster profiles, sample linkages & DBSCAN</span>
             <ArrowUpRight className="w-4 h-4" />
           </Link>
         </SurfaceCard>
       </div>
 
+      {/* Extended ASBD Syllabus Modules Quick Access */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+        <Link to="/pattern-mining" className="block group">
+          <SurfaceCard variant="subtle" className="h-full flex flex-col justify-between group-hover:border-brass/40">
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <Network className="w-5 h-5 text-brass" />
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-brass/15 text-brass border border-brass/30">
+                  483,608 Baskets
+                </span>
+              </div>
+              <h3 className="text-sm font-bold text-text-primary group-hover:text-brass transition-colors">
+                Pattern Mining & MinHash/LSH
+              </h3>
+              <p className="text-xs text-text-muted mt-1 leading-relaxed">
+                7 exact frequent itemset algorithms, A-Close, Pincer-Search, rule metrics, and banded LSH.
+              </p>
+            </div>
+            <span className="text-xs font-mono text-brass mt-4 inline-flex items-center gap-1">
+              Open Pattern Mining <ArrowUpRight className="w-3.5 h-3.5" />
+            </span>
+          </SurfaceCard>
+        </Link>
+
+        <Link to="/ml-insights?tab=classification" className="block group">
+          <SurfaceCard variant="subtle" className="h-full flex flex-col justify-between group-hover:border-brass/40">
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <Binary className="w-5 h-5 text-brass" />
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-brass/15 text-brass border border-brass/30">
+                  12 Classifiers
+                </span>
+              </div>
+              <h3 className="text-sm font-bold text-text-primary group-hover:text-brass transition-colors">
+                Classification, GA & Neural Suite
+              </h3>
+              <p className="text-xs text-text-muted mt-1 leading-relaxed">
+                ROC/PR curves, Binary GA schema survival, Bucket Brigade LCS, and 23→16→1 MLFF pruning.
+              </p>
+            </div>
+            <span className="text-xs font-mono text-brass mt-4 inline-flex items-center gap-1">
+              Open ML Insights <ArrowUpRight className="w-3.5 h-3.5" />
+            </span>
+          </SurfaceCard>
+        </Link>
+
+        <Link to="/purchase-predictor" className="block group">
+          <SurfaceCard variant="subtle" className="h-full flex flex-col justify-between group-hover:border-brass/40">
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <Calculator className="w-5 h-5 text-brass" />
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-accent-emerald/15 text-accent-emerald border border-accent-emerald/30">
+                  1e-12 Parity
+                </span>
+              </div>
+              <h3 className="text-sm font-bold text-text-primary group-hover:text-brass transition-colors">
+                Client-Side Purchase Predictor
+              </h3>
+              <p className="text-xs text-text-muted mt-1 leading-relaxed">
+                Real-time CART and Categorical Naive Bayes inference directly in the browser via predictor.json.
+              </p>
+            </div>
+            <span className="text-xs font-mono text-brass mt-4 inline-flex items-center gap-1">
+              Launch Predictor <ArrowUpRight className="w-3.5 h-3.5" />
+            </span>
+          </SurfaceCard>
+        </Link>
+      </div>
+
       {/* Methodological Transparency Note */}
       <NoticeBanner
         type="info"
-        title="Analytical Boundaries & Grounding"
-        message="This showcase is driven exclusively by verified precomputed summaries from Phase 7 descriptive analytics, PCA dimensionality reduction, and K-Means segmentation. In adherence to research boundaries, no speculative recommendation engine, live ingestion, or synthetic predictive models are simulated."
+        title="Analytical Boundaries & Multi-Cohort Grounding"
+        message="CommerceIQ unifies verified full-corpus PySpark analytics (42,349,874 events; 3,021,435 users) with reproducible ASBD syllabus modules: 483,608 known-category purchase sessions for pattern mining, 92,521 chronologically split first-event sessions for supervised/evolutionary/neural evaluation, and 2,500 sampled users for hierarchical/DBSCAN clustering."
       />
     </PageTransition>
   );

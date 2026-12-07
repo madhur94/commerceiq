@@ -134,3 +134,118 @@ export interface ProductBubbleRecord {
   unique_buyers: number;
   average_price: number;
 }
+
+
+// --- Batch 3: Exact Phase 6 Audit & Preprocessing Extension ---
+
+export interface ExactDuplicateAudit {
+  duplicate_groups: number;
+  extra_rows: number;
+  columns: string[];
+  input: string;
+  seconds: number;
+}
+
+export interface Phase6QualitySnapshot {
+  rows: number;
+  nonpositive_prices: number;
+  purchase_events: number;
+  revenue: number;
+  unknown_category: number;
+  first_timestamp_utc: string;
+  last_timestamp_utc: string;
+  input: string;
+  columns: string[];
+}
+
+export interface SavedHdfsModelVerification {
+  output: string;
+  rows: number;
+  distinct_users: number;
+  columns: string[];
+  clusters?: Array<{ cluster: number; count: number }>;
+}
+
+export interface CompletionVerificationSummary {
+  fixture_cases: number;
+  rows_checked: number;
+  mining_comparison_scenarios: number;
+  classifiers_checked: number;
+  cluster_methods_checked: number;
+  tests: string[];
+  runtime: {
+    python: string;
+    numpy: string;
+    pandas: string;
+    scipy: string;
+    'scikit-learn': string;
+    spark_master: string;
+  };
+}
+
+export interface BinSmoothingRecord {
+  scheme: 'Equal width' | 'Equal frequency';
+  requested_bins: number;
+  actual_bins: number;
+  smoothing: 'mean' | 'median' | 'boundary';
+  mean_absolute_change: number;
+  root_mean_square_change: number;
+  variance_ratio: number;
+}
+
+export interface PriceSmoothingCheck {
+  sample: number;
+  lower_fence: number;
+  upper_fence: number;
+  clipped_records: number;
+  original_skew: number;
+  clipped_skew: number;
+  log_skew: number;
+  sqrt_skew: number;
+}
+
+export interface StemLeafRow {
+  stem: number;
+  leaf: number;
+}
+
+export interface DailyHaarRecord {
+  event_date: string;
+  purchase_events: number;
+  total_revenue: number;
+  haar_top_quarter: number;
+}
+
+export interface WaveletMetrics {
+  days: number;
+  coefficients: number;
+  retained: number;
+  reconstruction_rmse: number;
+}
+
+export interface SessionCubeRow {
+  period: string;
+  category: string;
+  sessions: number;
+  later_purchases: number;
+  avg_first_price: number;
+}
+
+export interface CategoryDimensionRow {
+  category: string;
+  category_key: number;
+}
+
+export interface PreprocessingBundle {
+  exactAudit: ExactDuplicateAudit;
+  quality: Phase6QualitySnapshot;
+  existingModels: SavedHdfsModelVerification[];
+  verification: CompletionVerificationSummary;
+  binSmoothing: BinSmoothingRecord[];
+  priceSmoothingChecks: PriceSmoothingCheck;
+  priceStemLeaf: StemLeafRow[];
+  dailyHaar: DailyHaarRecord[];
+  waveletMetrics: WaveletMetrics;
+  sessionCube: SessionCubeRow[];
+  categoryDimension: CategoryDimensionRow[];
+}

@@ -80,7 +80,7 @@ function sanitizeRange(str: string): string {
 }
 
 // 1. Compile Verified Project Metrics
-console.log('\n[1/10] Transpiling verified_project_metrics.csv...');
+console.log('\n[1/16] Transpiling verified_project_metrics.csv...');
 const rawMetrics = parseCSV(path.join(SUMMARY_DIR, 'verified_project_metrics.csv'));
 const metricMap: Record<string, number> = {};
 rawMetrics.forEach((row) => {
@@ -114,7 +114,7 @@ const verifiedMetrics = {
 fs.writeFileSync(path.join(OUT_DIR, 'verifiedMetrics.json'), JSON.stringify(verifiedMetrics, null, 2));
 
 // 2. Compile Event Distribution & Funnel Ratios
-console.log('[2/10] Transpiling event_distribution.csv...');
+console.log('[2/16] Transpiling event_distribution.csv...');
 const rawEvents = parseCSV(path.join(PHASE7_DIR, 'event_distribution.csv'));
 const eventDistribution = rawEvents.map((r) => {
   const count = parseInt(r.count, 10);
@@ -128,7 +128,7 @@ const eventDistribution = rawEvents.map((r) => {
 fs.writeFileSync(path.join(OUT_DIR, 'eventDistribution.json'), JSON.stringify(eventDistribution, null, 2));
 
 // 3. Compile Daily Purchases
-console.log('[3/10] Transpiling daily_purchase_summary.csv...');
+console.log('[3/16] Transpiling daily_purchase_summary.csv...');
 const rawDaily = parseCSV(path.join(PHASE7_DIR, 'daily_purchase_summary.csv'));
 const dailyPurchases = rawDaily.map((r) => {
   const purchases = parseInt(r.purchase_events, 10);
@@ -144,7 +144,7 @@ const dailyPurchases = rawDaily.map((r) => {
 fs.writeFileSync(path.join(OUT_DIR, 'dailyPurchases.json'), JSON.stringify(dailyPurchases, null, 2));
 
 // 4. Compile Hourly Activity and Revenue (Temporal Decoupling)
-console.log('[4/10] Transpiling hourly_activity.csv & hourly_revenue.csv...');
+console.log('[4/16] Transpiling hourly_activity.csv & hourly_revenue.csv...');
 const rawHourlyAct = parseCSV(path.join(PHASE7_DIR, 'hourly_activity.csv'));
 const rawHourlyRev = parseCSV(path.join(PHASE7_DIR, 'hourly_revenue.csv'));
 
@@ -168,7 +168,7 @@ const hourlyDynamics = rawHourlyAct.map((r) => {
 fs.writeFileSync(path.join(OUT_DIR, 'hourlyDynamics.json'), JSON.stringify(hourlyDynamics, null, 2));
 
 // 5. Compile Weekday Purchase Summary
-console.log('[5/10] Transpiling weekday_purchase_summary.csv...');
+console.log('[5/16] Transpiling weekday_purchase_summary.csv...');
 const rawWeekday = parseCSV(path.join(PHASE7_DIR, 'weekday_purchase_summary.csv'));
 const weekdaySummary = rawWeekday.map((r) => {
   const purchases = parseInt(r.purchase_events, 10);
@@ -182,7 +182,7 @@ const weekdaySummary = rawWeekday.map((r) => {
 fs.writeFileSync(path.join(OUT_DIR, 'weekdaySummary.json'), JSON.stringify(weekdaySummary, null, 2));
 
 // 6. Compile Category Revenue
-console.log('[6/10] Transpiling category_revenue.csv...');
+console.log('[6/16] Transpiling category_revenue.csv...');
 const rawCategory = parseCSV(path.join(PHASE7_DIR, 'category_revenue.csv'));
 const categoryRevenue = rawCategory.map((r) => {
   const rev = parseFloat(r.total_revenue);
@@ -196,8 +196,8 @@ const categoryRevenue = rawCategory.map((r) => {
 });
 fs.writeFileSync(path.join(OUT_DIR, 'categoryRevenue.json'), JSON.stringify(categoryRevenue, null, 2));
 
-// 7. Compile Brand Revenue (All 1,986 brands + Top 50 excerpt)
-console.log('[7/10] Transpiling brand_revenue.csv (1,986 records)...');
+// 7. Compile Brand Revenue (All 1,985 brands + Top 50 excerpt)
+console.log('[7/16] Transpiling brand_revenue.csv...');
 const rawBrand = parseCSV(path.join(PHASE7_DIR, 'brand_revenue.csv'));
 const brandRevenue = rawBrand.map((r, index) => {
   const rev = parseFloat(r.total_revenue);
@@ -214,7 +214,7 @@ fs.writeFileSync(path.join(OUT_DIR, 'brandRevenue.json'), JSON.stringify(brandRe
 fs.writeFileSync(path.join(OUT_DIR, 'brandRevenueTop50.json'), JSON.stringify(brandRevenue.slice(0, 50), null, 2));
 
 // 8. Compile Top Products (Revenue & Volume)
-console.log('[8/10] Transpiling top_products_revenue.csv & purchase_count.csv...');
+console.log('[8/16] Transpiling top_products_revenue.csv & purchase_count.csv...');
 const rawTopRev = parseCSV(path.join(PHASE7_DIR, 'top_products_revenue.csv'));
 const rawTopCount = parseCSV(path.join(PHASE7_DIR, 'top_products_purchase_count.csv'));
 
@@ -242,7 +242,7 @@ fs.writeFileSync(path.join(OUT_DIR, 'topProducts.json'), JSON.stringify({
 }, null, 2));
 
 // 9. Compile Price & User Activity Distributions
-console.log('[9/10] Transpiling purchase_price_distribution.csv & user_activity_distribution.csv...');
+console.log('[9/16] Transpiling purchase_price_distribution.csv & user_activity_distribution.csv...');
 const rawPriceDist = parseCSV(path.join(PHASE7_DIR, 'purchase_price_distribution.csv'));
 const priceDistribution = rawPriceDist.map((r) => {
   const rev = parseFloat(r.total_revenue);
@@ -268,7 +268,7 @@ const userActivityDistribution = rawUserAct.map((r) => {
 fs.writeFileSync(path.join(OUT_DIR, 'userActivityDistribution.json'), JSON.stringify(userActivityDistribution, null, 2));
 
 // 10. Compile Machine Learning & Segmentation Models
-console.log('[10/10] Transpiling PCA and K-Means segmentation outputs...');
+console.log('[10/16] Transpiling PCA and K-Means segmentation outputs...');
 const pcaVariance = [
   { component: 'PC1', explained_variance_percent: 40.7123, cumulative_variance_percent: 40.7123, primary_interpretation: 'Overall behavioral volume and engagement intensity' },
   { component: 'PC2', explained_variance_percent: 17.9277, cumulative_variance_percent: 58.6400, primary_interpretation: 'Catalog exploration breadth and price sensitivity' },
@@ -328,55 +328,523 @@ const kmeansClusters = {
 };
 fs.writeFileSync(path.join(OUT_DIR, 'kmeansClusters.json'), JSON.stringify(kmeansClusters, null, 2));
 
-// 11. Write Index Module
-const indexTsContent = `/**
- * CommerceIQ Compiled Datasets
- * Auto-generated by scripts/transpile-data.ts. Do not edit directly.
- */
+// 11–16. Transpile ASBD Completion & Association Mining Artifacts
+const COMPLETION_SRC = path.join(SHOWCASE_DIR, 'results', 'completion');
+const ASSOC_SRC = path.join(SHOWCASE_DIR, 'results', 'association_mining');
+const COMPLETION_OUT = path.join(OUT_DIR, 'completion');
 
-import verifiedMetricsData from './verifiedMetrics.json';
-import eventDistributionData from './eventDistribution.json';
-import dailyPurchasesData from './dailyPurchases.json';
-import hourlyDynamicsData from './hourlyDynamics.json';
-import weekdaySummaryData from './weekdaySummary.json';
-import categoryRevenueData from './categoryRevenue.json';
-import brandRevenueTop50Data from './brandRevenueTop50.json';
-import topProductsData from './topProducts.json';
-import priceDistributionData from './priceDistribution.json';
-import userActivityDistributionData from './userActivityDistribution.json';
-import pcaVarianceData from './pcaVariance.json';
-import kmeansClustersData from './kmeansClusters.json';
+if (!fs.existsSync(COMPLETION_OUT)) {
+  fs.mkdirSync(COMPLETION_OUT, { recursive: true });
+}
 
-import type { VerifiedProjectMetrics, EventDistributionRecord } from '../types/metrics';
-import type {
-  DailyPurchaseRecord,
-  HourlyCombinedRecord,
-  WeekdayRecord,
-  CategoryRevenueRecord,
-  BrandRevenueRecord,
-  PriceDistributionRecord,
-  UserActivityDistributionRecord,
-} from '../types/analytics';
-import type { PCAComponentRecord, KMeansClusterProfile, KMeansExperimentScore } from '../types/ml';
+function toNumber(val: string | undefined): number {
+  if (val === undefined || val === '') return 0;
+  const n = Number(val);
+  return Number.isFinite(n) ? n : 0;
+}
 
-export const verifiedMetrics = verifiedMetricsData as unknown as VerifiedProjectMetrics;
-export const eventDistribution = eventDistributionData as unknown as EventDistributionRecord[];
-export const dailyPurchases = dailyPurchasesData as unknown as DailyPurchaseRecord[];
-export const hourlyDynamics = hourlyDynamicsData as unknown as HourlyCombinedRecord[];
-export const weekdaySummary = weekdaySummaryData as unknown as WeekdayRecord[];
-export const categoryRevenue = categoryRevenueData as unknown as CategoryRevenueRecord[];
-export const brandRevenueTop50 = brandRevenueTop50Data as unknown as BrandRevenueRecord[];
-export const topProducts = topProductsData;
-export const priceDistribution = priceDistributionData as unknown as PriceDistributionRecord[];
-export const userActivityDistribution = userActivityDistributionData as unknown as UserActivityDistributionRecord[];
-export const pcaVariance = pcaVarianceData as unknown as PCAComponentRecord[];
-export const kmeansClusters = kmeansClustersData as unknown as {
-  selected_model: { k: number; silhouette_score: number; analyzed_users: number; notes: string };
-  clusters: KMeansClusterProfile[];
-  sensitivity_experiments: KMeansExperimentScore[];
+function toNullableNumber(val: string | undefined): number | null {
+  if (val === undefined) return null;
+  const trimmed = val.trim().toLowerCase();
+  if (
+    trimmed === '' ||
+    trimmed === 'nan' ||
+    trimmed === 'none' ||
+    trimmed === 'null' ||
+    trimmed === 'inf' ||
+    trimmed === 'infinity' ||
+    trimmed === '-inf'
+  ) {
+    return null;
+  }
+  const n = Number(val);
+  return Number.isFinite(n) ? n : null;
+}
+
+function toBool(val: string | undefined): boolean {
+  return (val || '').trim().toLowerCase() === 'true';
+}
+
+function readJsonFile<T>(filePath: string): T {
+  if (!fs.existsSync(filePath)) {
+    throw new Error(`Critical completion JSON missing: ${filePath}`);
+  }
+  return JSON.parse(fs.readFileSync(filePath, 'utf-8')) as T;
+}
+
+function buildTruncatedDendrogram(
+  rows: Array<{ left: number; right: number; height: number; members: number }>,
+  p = 16
+) {
+  const n = rows.length + 1;
+  const minExpandedNodeId = 2 * n - p;
+  const rootId = 2 * n - 2;
+
+  function visit(nodeId: number): {
+    name: string;
+    nodeId: number;
+    height: number;
+    members: number;
+    isLeaf: boolean;
+    children?: Array<unknown>;
+  } {
+    if (nodeId < n) {
+      return {
+        name: `User #${nodeId} (1)`,
+        nodeId,
+        height: 0,
+        members: 1,
+        isLeaf: true,
+      };
+    }
+    const row = rows[nodeId - n];
+    if (nodeId < minExpandedNodeId) {
+      return {
+        name: `Group (${row.members.toLocaleString()})`,
+        nodeId,
+        height: row.height,
+        members: row.members,
+        isLeaf: true,
+      };
+    }
+    return {
+      name: `Merge ${nodeId - n + 1} (${row.members.toLocaleString()})`,
+      nodeId,
+      height: row.height,
+      members: row.members,
+      isLeaf: false,
+      children: [visit(row.left), visit(row.right)],
+    };
+  }
+
+  return visit(rootId);
+}
+
+console.log('\n[11/16] Transpiling Phase 6 Exact Audit & Preprocessing Bundle...');
+const exactAudit = readJsonFile(path.join(COMPLETION_SRC, 'exact_audit.json'));
+const quality = readJsonFile(path.join(COMPLETION_SRC, 'quality.json'));
+const existingModels = readJsonFile(path.join(COMPLETION_SRC, 'existing_models.json'));
+const verification = readJsonFile(path.join(COMPLETION_SRC, 'verification.json'));
+
+const binSmoothing = parseCSV(path.join(COMPLETION_SRC, 'bin_smoothing.csv')).map((r) => ({
+  scheme: r.scheme as 'Equal width' | 'Equal frequency',
+  requested_bins: parseInt(r.requested_bins, 10),
+  actual_bins: parseInt(r.actual_bins, 10),
+  smoothing: r.smoothing as 'mean' | 'median' | 'boundary',
+  mean_absolute_change: toNumber(r.mean_absolute_change),
+  root_mean_square_change: toNumber(r.root_mean_square_change),
+  variance_ratio: toNumber(r.variance_ratio),
+}));
+
+const rawPriceCheck = parseCSV(path.join(COMPLETION_SRC, 'price_smoothing_checks.csv'))[0];
+const priceSmoothingChecks = {
+  sample: parseInt(rawPriceCheck.sample, 10),
+  lower_fence: toNumber(rawPriceCheck.lower_fence),
+  upper_fence: toNumber(rawPriceCheck.upper_fence),
+  clipped_records: parseInt(rawPriceCheck.clipped_records, 10),
+  original_skew: toNumber(rawPriceCheck.original_skew),
+  clipped_skew: toNumber(rawPriceCheck.clipped_skew),
+  log_skew: toNumber(rawPriceCheck.log_skew),
+  sqrt_skew: toNumber(rawPriceCheck.sqrt_skew),
 };
-`;
 
-fs.writeFileSync(path.join(OUT_DIR, 'index.ts'), indexTsContent);
+const priceStemLeaf = parseCSV(path.join(COMPLETION_SRC, 'price_stem_leaf.csv')).map((r) => ({
+  stem: parseInt(r.stem, 10),
+  leaf: parseInt(r.leaf, 10),
+}));
 
-console.log('✓ Successfully transpiled and validated all 10 datasets into frontend/src/data/');
+const dailyHaar = parseCSV(path.join(COMPLETION_SRC, 'daily_haar.csv')).map((r) => ({
+  event_date: r.event_date,
+  purchase_events: parseInt(r.purchase_events, 10),
+  total_revenue: toNumber(r.total_revenue),
+  haar_top_quarter: toNumber(r.haar_top_quarter),
+}));
+
+const rawWavelet = parseCSV(path.join(COMPLETION_SRC, 'wavelet_metrics.csv'))[0];
+const waveletMetrics = {
+  days: parseInt(rawWavelet.days, 10),
+  coefficients: parseInt(rawWavelet.coefficients, 10),
+  retained: parseInt(rawWavelet.retained, 10),
+  reconstruction_rmse: toNumber(rawWavelet.reconstruction_rmse),
+};
+
+const sessionCube = parseCSV(path.join(COMPLETION_SRC, 'session_cube.csv')).map((r) => ({
+  period: r.period,
+  category: r.category,
+  sessions: parseInt(r.sessions, 10),
+  later_purchases: parseInt(r.later_purchases, 10),
+  avg_first_price: toNumber(r.avg_first_price),
+}));
+
+const categoryDimension = parseCSV(path.join(COMPLETION_SRC, 'category_dimension.csv')).map((r) => ({
+  category: r.category,
+  category_key: parseInt(r.category_key, 10),
+}));
+
+fs.writeFileSync(
+  path.join(COMPLETION_OUT, 'preprocessingBundle.json'),
+  JSON.stringify({
+    exactAudit,
+    quality,
+    existingModels,
+    verification,
+    binSmoothing,
+    priceSmoothingChecks,
+    priceStemLeaf,
+    dailyHaar,
+    waveletMetrics,
+    sessionCube,
+    categoryDimension,
+  })
+);
+
+console.log('[12/16] Transpiling Pattern Mining & Association Rules Bundle...');
+const miningBenchmark = parseCSV(path.join(COMPLETION_SRC, 'mining_benchmark.csv')).map((r) => ({
+  fraction: toNumber(r.fraction),
+  baskets: parseInt(r.baskets, 10),
+  min_support: toNumber(r.min_support),
+  method: r.method,
+  itemsets: parseInt(r.itemsets, 10),
+  seconds: toNumber(r.seconds),
+  scans: toNumber(r.scans),
+  candidates: parseInt(r.candidates, 10),
+  rules_at_50pct: parseInt(r.rules_at_50pct, 10),
+}));
+
+const ruleThresholds = parseCSV(path.join(COMPLETION_SRC, 'rule_thresholds.csv')).map((r) => ({
+  fraction: toNumber(r.fraction),
+  baskets: parseInt(r.baskets, 10),
+  min_support: toNumber(r.min_support),
+  min_confidence: toNumber(r.min_confidence),
+  itemsets: parseInt(r.itemsets, 10),
+  rules: parseInt(r.rules, 10),
+}));
+
+const condensedChecks = parseCSV(path.join(COMPLETION_SRC, 'condensed_checks.csv')).map((r) => ({
+  baskets: parseInt(r.baskets, 10),
+  min_support: toNumber(r.min_support),
+  frequent: parseInt(r.frequent, 10),
+  closed: parseInt(r.closed, 10),
+  maximal: parseInt(r.maximal, 10),
+  a_close_tests: parseInt(r.a_close_tests, 10),
+  pincer_tests: parseInt(r.pincer_tests, 10),
+  a_close_seconds: toNumber(r.a_close_seconds),
+  pincer_seconds: toNumber(r.pincer_seconds),
+}));
+
+const itemsets = parseCSV(path.join(COMPLETION_SRC, 'itemsets.csv')).map((r) => ({
+  min_support: toNumber(r.min_support),
+  items: r.items,
+  count: parseInt(r.count, 10),
+  support: toNumber(r.support),
+  size: parseInt(r.size, 10),
+  closed: toBool(r.closed),
+  maximal: toBool(r.maximal),
+}));
+
+const associationRules = parseCSV(path.join(COMPLETION_SRC, 'association_rules.csv')).map((r) => ({
+  min_support: toNumber(r.min_support),
+  antecedent: r.antecedent,
+  consequent: r.consequent,
+  count: parseInt(r.count, 10),
+  support: toNumber(r.support),
+  confidence: toNumber(r.confidence),
+  lift: toNumber(r.lift),
+  leverage: toNumber(r.leverage),
+  conviction: toNullableNumber(r.conviction),
+}));
+
+const minhashLsh = parseCSV(path.join(COMPLETION_SRC, 'minhash_lsh.csv')).map((r) => ({
+  left: r.left,
+  right: r.right,
+  exact_jaccard: toNumber(r.exact_jaccard),
+  minhash_similarity: toNumber(r.minhash_similarity),
+  lsh_candidate: toBool(r.lsh_candidate),
+}));
+
+const archived = {
+  algorithmComparison: parseCSV(path.join(ASSOC_SRC, 'algorithm_comparison.csv')).map((r) => ({
+    min_support: toNumber(r.min_support),
+    apriori_frequent_itemsets: parseInt(r.apriori_frequent_itemsets, 10),
+    fpgrowth_frequent_itemsets: parseInt(r.fpgrowth_frequent_itemsets, 10),
+    apriori_runtime_seconds: toNumber(r.apriori_runtime_seconds),
+    fpgrowth_runtime_seconds: toNumber(r.fpgrowth_runtime_seconds),
+    apriori_rules: parseInt(r.apriori_rules, 10),
+    apriori_rules_lift_gt_1: parseInt(r.apriori_rules_lift_gt_1, 10),
+  })),
+  associationRules: parseCSV(path.join(ASSOC_SRC, 'association_rules.csv')).map((r) => ({
+    min_support_threshold: toNumber(r.min_support_threshold),
+    antecedent: r.antecedent,
+    consequent: r.consequent,
+    support: toNumber(r.support),
+    confidence: toNumber(r.confidence),
+    lift: toNumber(r.lift),
+  })),
+  frequentItemsets: parseCSV(path.join(ASSOC_SRC, 'frequent_itemsets.csv')).map((r) => ({
+    min_support_threshold: toNumber(r.min_support_threshold),
+    items: r.items,
+    itemset_size: parseInt(r.itemset_size, 10),
+    frequency: parseInt(r.frequency, 10),
+    support: toNumber(r.support),
+  })),
+  closedItemsets: parseCSV(path.join(ASSOC_SRC, 'closed_itemsets.csv')).map((r) => ({
+    items: r.items,
+    frequency: parseInt(r.frequency, 10),
+    support: toNumber(r.support),
+  })),
+  maximalItemsets: parseCSV(path.join(ASSOC_SRC, 'maximal_itemsets.csv')).map((r) => ({
+    items: r.items,
+    frequency: parseInt(r.frequency, 10),
+    support: toNumber(r.support),
+  })),
+};
+
+fs.writeFileSync(
+  path.join(COMPLETION_OUT, 'patternMiningBundle.json'),
+  JSON.stringify({
+    cohort: {
+      baskets: condensedChecks[0]?.baskets || 483608,
+      description: 'Purchase sessions with known main_category (distinct categories per user_session)',
+    },
+    miningBenchmark,
+    ruleThresholds,
+    condensedChecks,
+    itemsets,
+    associationRules,
+    minhashLsh,
+    archived,
+  })
+);
+
+console.log('[13/16] Transpiling Classification & Evaluation Bundle...');
+const predictionCohort = parseCSV(path.join(COMPLETION_SRC, 'prediction_cohort.csv')).map((r) => ({
+  split: r.split,
+  sessions: parseInt(r.sessions, 10),
+  positives: toNullableNumber(r.positives),
+  positive_rate: toNullableNumber(r.positive_rate),
+  first_event: r.first_event || null,
+  last_event: r.last_event || null,
+}));
+
+const classifierMetrics = parseCSV(path.join(COMPLETION_SRC, 'classifier_metrics.csv')).map((r) => ({
+  model: r.model,
+  threshold: toNumber(r.threshold),
+  validation_ap: toNumber(r.validation_ap),
+  accuracy: toNumber(r.accuracy),
+  precision: toNumber(r.precision),
+  recall: toNumber(r.recall),
+  f1: toNumber(r.f1),
+  specificity: toNumber(r.specificity),
+  roc_auc: toNumber(r.roc_auc),
+  average_precision: toNumber(r.average_precision),
+  tn: parseInt(r.tn, 10),
+  fp: parseInt(r.fp, 10),
+  fn: parseInt(r.fn, 10),
+  tp: parseInt(r.tp, 10),
+  seconds: toNumber(r.seconds),
+}));
+
+const rocPoints = parseCSV(path.join(COMPLETION_SRC, 'roc_points.csv')).map((r) => ({
+  model: r.model,
+  fpr: Number(toNumber(r.fpr).toFixed(6)),
+  tpr: Number(toNumber(r.tpr).toFixed(6)),
+}));
+
+const prPoints = parseCSV(path.join(COMPLETION_SRC, 'pr_points.csv')).map((r) => ({
+  model: r.model,
+  recall: Number(toNumber(r.recall).toFixed(6)),
+  precision: Number(toNumber(r.precision).toFixed(6)),
+}));
+
+const cartRulesText = fs.readFileSync(path.join(COMPLETION_SRC, 'cart_rules.txt'), 'utf-8');
+
+fs.writeFileSync(
+  path.join(COMPLETION_OUT, 'classificationBundle.json'),
+  JSON.stringify({
+    predictionCohort,
+    classifierMetrics,
+    rocPoints,
+    prPoints,
+    cartRulesText,
+  })
+);
+
+console.log('[14/16] Transpiling Evolutionary & Neural Network Bundle...');
+const gaTrace = parseCSV(path.join(COMPLETION_SRC, 'ga_trace.csv')).map((r) => ({
+  generation: parseInt(r.generation, 10),
+  best_fitness: toNumber(r.best_fitness),
+  mean_fitness: toNumber(r.mean_fitness),
+  selected_features: parseInt(r.selected_features, 10),
+  schema: r.schema,
+  schema_instances: parseInt(r.schema_instances, 10),
+  expected_after_selection: toNumber(r.expected_after_selection),
+  expected_survival_bound: toNumber(r.expected_survival_bound),
+}));
+
+const gaFeatures = parseCSV(path.join(COMPLETION_SRC, 'ga_features.csv')).map((r) => ({
+  feature: r.feature,
+  selected: toBool(r.selected),
+}));
+
+const evoTreeTrace = parseCSV(path.join(COMPLETION_SRC, 'evotree_trace.csv')).map((r) => ({
+  generation: parseInt(r.generation, 10),
+  fitness: toNumber(r.fitness),
+  validation_ap: toNumber(r.validation_ap),
+  depth: parseInt(r.depth, 10),
+}));
+
+const lcsHistory = parseCSV(path.join(COMPLETION_SRC, 'lcs_history.csv')).map((r) => ({
+  step: parseInt(r.step, 10),
+  mean_detector_strength: toNumber(r.mean_detector_strength),
+  mean_action_strength: toNumber(r.mean_action_strength),
+}));
+
+const lcsCreditTrace = parseCSV(path.join(COMPLETION_SRC, 'lcs_credit_trace.csv')).map((r) => ({
+  step: parseInt(r.step, 10),
+  detector: r.detector,
+  message: parseInt(r.message, 10),
+  outcome: parseInt(r.outcome, 10),
+  action: parseInt(r.action, 10),
+  first_bid: toNumber(r.first_bid),
+  second_bid: toNumber(r.second_bid),
+  payoff: toNumber(r.payoff),
+  first_strength: toNumber(r.first_strength),
+  second_strength: toNumber(r.second_strength),
+}));
+
+const neuralTrace = parseCSV(path.join(COMPLETION_SRC, 'neural_trace.csv')).map((r) => ({
+  epoch: parseInt(r.epoch, 10),
+  validation_weighted_mse: toNumber(r.validation_weighted_mse),
+}));
+
+const rawPrune = parseCSV(path.join(COMPLETION_SRC, 'neural_pruning.csv'))[0];
+const neuralPruning = {
+  weights_before: parseInt(rawPrune.weights_before, 10),
+  weights_after: parseInt(rawPrune.weights_after, 10),
+  gradient_error: toNumber(rawPrune.gradient_error),
+};
+
+const logicGates = parseCSV(path.join(COMPLETION_SRC, 'logic_gates.csv')).map((r) => ({
+  a: parseInt(r.a, 10),
+  b: parseInt(r.b, 10),
+  or_gate: parseInt(r.or_gate, 10),
+  and_gate: parseInt(r.and_gate, 10),
+  hidden_or: parseInt(r.hidden_or, 10),
+  hidden_and: parseInt(r.hidden_and, 10),
+  xor_gate: parseInt(r.xor_gate, 10),
+}));
+
+fs.writeFileSync(
+  path.join(COMPLETION_OUT, 'evolutionNeuralBundle.json'),
+  JSON.stringify({
+    gaTrace,
+    gaFeatures,
+    evoTreeTrace,
+    lcsHistory,
+    lcsCreditTrace,
+    neuralTrace,
+    neuralPruning,
+    logicGates,
+  })
+);
+
+console.log('[15/16] Transpiling Sample Clustering, Truncated Dendrograms & Distance Traces...');
+const clusterMetrics = parseCSV(path.join(COMPLETION_SRC, 'cluster_metrics.csv')).map((r) => ({
+  method: r.method,
+  users: parseInt(r.users, 10),
+  clusters: parseInt(r.clusters, 10),
+  noise: parseInt(r.noise, 10),
+  silhouette: toNumber(r.silhouette),
+  adjusted_rand_vs_sample_kmeans: toNumber(r.adjusted_rand_vs_sample_kmeans),
+}));
+
+const clusterProfiles = parseCSV(path.join(COMPLETION_SRC, 'cluster_profiles.csv')).map((r) => ({
+  method: r.method,
+  cluster: parseInt(r.cluster, 10),
+  users: parseInt(r.users, 10),
+  avg_events: toNumber(r.avg_events),
+  avg_purchases: toNumber(r.avg_purchases),
+  avg_revenue: toNumber(r.avg_revenue),
+  avg_sessions: toNumber(r.avg_sessions),
+}));
+
+const linkageLifetimes = parseCSV(path.join(COMPLETION_SRC, 'linkage_lifetimes.csv')).map((r) => ({
+  linkage: r.linkage as 'single' | 'complete' | 'average',
+  clusters: parseInt(r.clusters, 10),
+  birth: toNumber(r.birth),
+  death: toNumber(r.death),
+  lifetime: toNumber(r.lifetime),
+}));
+
+const lastLinkageMerges = parseCSV(path.join(COMPLETION_SRC, 'last_linkage_merges.csv')).map((r) => ({
+  linkage: r.linkage as 'single' | 'complete' | 'average',
+  merge: parseInt(r.merge, 10),
+  left: parseInt(r.left, 10),
+  right: parseInt(r.right, 10),
+  height: toNumber(r.height),
+  members: parseInt(r.members, 10),
+}));
+
+function loadLinkageMatrix(method: 'single' | 'complete' | 'average') {
+  return parseCSV(path.join(COMPLETION_SRC, `linkage_${method}.csv`)).map((r) => ({
+    left: Math.round(Number(r.left)),
+    right: Math.round(Number(r.right)),
+    height: toNumber(r.height),
+    members: Math.round(Number(r.members)),
+  }));
+}
+
+const truncatedDendrograms = {
+  single: buildTruncatedDendrogram(loadLinkageMatrix('single'), 16),
+  complete: buildTruncatedDendrogram(loadLinkageMatrix('complete'), 16),
+  average: buildTruncatedDendrogram(loadLinkageMatrix('average'), 16),
+};
+
+const dbscanGrid = parseCSV(path.join(COMPLETION_SRC, 'dbscan_grid.csv')).map((r) => ({
+  min_points: parseInt(r.min_points, 10),
+  epsilon_percentile: toNumber(r.epsilon_percentile),
+  epsilon: toNumber(r.epsilon),
+  clusters: parseInt(r.clusters, 10),
+  core: parseInt(r.core, 10),
+  border: parseInt(r.border, 10),
+  noise: parseInt(r.noise, 10),
+  coverage: toNumber(r.coverage),
+  cluster_silhouette: toNullableNumber(r.cluster_silhouette),
+  selected: toBool(r.selected),
+}));
+
+const distanceTraces = parseCSV(path.join(COMPLETION_SRC, 'distance_traces.csv')).map((r) => ({
+  metric: r.metric,
+  operands: r.operands,
+  value: toNumber(r.value),
+  unit: r.unit,
+}));
+
+fs.writeFileSync(
+  path.join(COMPLETION_OUT, 'clusteringExtensionBundle.json'),
+  JSON.stringify({
+    sampleSize: clusterMetrics[0]?.users || 2500,
+    clusterMetrics,
+    clusterProfiles,
+    linkageLifetimes,
+    lastLinkageMerges,
+    truncatedDendrograms,
+    dbscanGrid,
+    distanceTraces,
+  })
+);
+
+console.log('[16/16] Copying Portable Predictor Artifact (Full Precision) & Dendrogram Asset...');
+const predictorRaw = fs.readFileSync(path.join(COMPLETION_SRC, 'predictor.json'), 'utf-8');
+fs.writeFileSync(path.join(COMPLETION_OUT, 'predictorModel.json'), predictorRaw);
+
+const publicCompletionDir = path.resolve(__dirname, '../../public/visualizations/completion');
+if (!fs.existsSync(publicCompletionDir)) {
+  fs.mkdirSync(publicCompletionDir, { recursive: true });
+}
+fs.copyFileSync(
+  path.join(COMPLETION_SRC, 'average_dendrogram.png'),
+  path.join(publicCompletionDir, 'average_dendrogram.png')
+);
+
+console.log('✓ Successfully transpiled all 16 baseline + completion datasets!');

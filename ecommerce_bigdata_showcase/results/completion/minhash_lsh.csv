@@ -1,0 +1,191 @@
+left,right,exact_jaccard,minhash_similarity,lsh_candidate
+accessories,apparel,0.0,0.0,False
+accessories,appliances,0.0,0.0,False
+accessories,appliances | electronics,0.0,0.0,False
+accessories,auto,0.0,0.0,False
+accessories,computers,0.0,0.0,False
+accessories,construction,0.0,0.0,False
+accessories,electronics,0.0,0.0,False
+accessories,furniture,0.0,0.0,False
+accessories,kids,0.0,0.0,False
+apparel,appliances,0.0,0.0,False
+apparel,auto,0.0,0.0,False
+apparel,computers,0.0,0.0,False
+apparel,construction,0.0,0.0,False
+apparel,electronics,0.0,0.0,False
+apparel,furniture,0.0,0.0,False
+apparel | electronics,accessories,0.0,0.0,False
+apparel | electronics,apparel,0.5,0.5104166666666666,True
+apparel | electronics,appliances,0.0,0.0,False
+apparel | electronics,appliances | electronics,0.3333333333333333,0.34375,True
+apparel | electronics,auto,0.0,0.0,False
+apparel | electronics,auto | electronics,0.3333333333333333,0.34375,True
+apparel | electronics,computers,0.0,0.0,False
+apparel | electronics,computers | electronics,0.3333333333333333,0.40625,True
+apparel | electronics,construction,0.0,0.0,False
+apparel | electronics,electronics,0.5,0.4895833333333333,True
+apparel | electronics,furniture,0.0,0.0,False
+apparel | electronics,kids,0.0,0.0,False
+apparel | electronics,sport,0.0,0.0,False
+appliances,electronics,0.0,0.0,False
+appliances | computers,accessories,0.0,0.0,False
+appliances | computers,apparel,0.0,0.0,False
+appliances | computers,apparel | electronics,0.0,0.0,False
+appliances | computers,appliances,0.5,0.6041666666666666,True
+appliances | computers,appliances | electronics,0.3333333333333333,0.3854166666666667,False
+appliances | computers,auto,0.0,0.0,False
+appliances | computers,auto | electronics,0.0,0.0,False
+appliances | computers,computers,0.5,0.3958333333333333,True
+appliances | computers,computers | electronics,0.3333333333333333,0.22916666666666666,False
+appliances | computers,construction,0.0,0.0,False
+appliances | computers,electronics,0.0,0.0,False
+appliances | computers,furniture,0.0,0.0,False
+appliances | computers,kids,0.0,0.0,False
+appliances | computers,medicine,0.0,0.0,False
+appliances | computers,sport,0.0,0.0,False
+appliances | construction,accessories,0.0,0.0,False
+appliances | construction,apparel,0.0,0.0,False
+appliances | construction,apparel | electronics,0.0,0.0,False
+appliances | construction,appliances,0.5,0.4583333333333333,False
+appliances | construction,appliances | computers,0.3333333333333333,0.3541666666666667,False
+appliances | construction,appliances | electronics,0.3333333333333333,0.2916666666666667,False
+appliances | construction,auto,0.0,0.0,False
+appliances | construction,auto | electronics,0.0,0.0,False
+appliances | construction,computers,0.0,0.0,False
+appliances | construction,computers | electronics,0.0,0.0,False
+appliances | construction,construction,0.5,0.5416666666666666,True
+appliances | construction,construction | electronics,0.3333333333333333,0.34375,False
+appliances | construction,electronics,0.0,0.0,False
+appliances | construction,electronics | furniture,0.0,0.0,False
+appliances | construction,electronics | kids,0.0,0.0,False
+appliances | construction,furniture,0.0,0.0,False
+appliances | construction,kids,0.0,0.0,False
+appliances | construction,medicine,0.0,0.0,False
+appliances | construction,sport,0.0,0.0,False
+appliances | electronics,apparel,0.0,0.0,False
+appliances | electronics,appliances,0.5,0.4791666666666667,True
+appliances | electronics,auto,0.0,0.0,False
+appliances | electronics,computers,0.0,0.0,False
+appliances | electronics,construction,0.0,0.0,False
+appliances | electronics,electronics,0.5,0.5208333333333334,True
+appliances | electronics,furniture,0.0,0.0,False
+appliances | electronics,kids,0.0,0.0,False
+auto,appliances,0.0,0.0,False
+auto,computers,0.0,0.0,False
+auto,electronics,0.0,0.0,False
+auto | electronics,accessories,0.0,0.0,False
+auto | electronics,apparel,0.0,0.0,False
+auto | electronics,appliances,0.0,0.0,False
+auto | electronics,appliances | electronics,0.3333333333333333,0.3645833333333333,True
+auto | electronics,auto,0.5,0.5416666666666666,True
+auto | electronics,computers,0.0,0.0,False
+auto | electronics,computers | electronics,0.3333333333333333,0.34375,True
+auto | electronics,construction,0.0,0.0,False
+auto | electronics,electronics,0.5,0.4583333333333333,True
+auto | electronics,furniture,0.0,0.0,False
+auto | electronics,kids,0.0,0.0,False
+auto | electronics,sport,0.0,0.0,False
+computers,appliances,0.0,0.0,False
+computers,electronics,0.0,0.0,False
+computers | electronics,accessories,0.0,0.0,False
+computers | electronics,apparel,0.0,0.0,False
+computers | electronics,appliances,0.0,0.0,False
+computers | electronics,appliances | electronics,0.3333333333333333,0.3854166666666667,True
+computers | electronics,auto,0.0,0.0,False
+computers | electronics,computers,0.5,0.4166666666666667,False
+computers | electronics,construction,0.0,0.0,False
+computers | electronics,electronics,0.5,0.5833333333333334,True
+computers | electronics,furniture,0.0,0.0,False
+computers | electronics,kids,0.0,0.0,False
+computers | electronics,sport,0.0,0.0,False
+construction,appliances,0.0,0.0,False
+construction,auto,0.0,0.0,False
+construction,computers,0.0,0.0,False
+construction,electronics,0.0,0.0,False
+construction,furniture,0.0,0.0,False
+construction | electronics,accessories,0.0,0.0,False
+construction | electronics,apparel,0.0,0.0,False
+construction | electronics,apparel | electronics,0.3333333333333333,0.3645833333333333,True
+construction | electronics,appliances,0.0,0.0,False
+construction | electronics,appliances | computers,0.0,0.0,False
+construction | electronics,appliances | electronics,0.3333333333333333,0.3645833333333333,True
+construction | electronics,auto,0.0,0.0,False
+construction | electronics,auto | electronics,0.3333333333333333,0.34375,True
+construction | electronics,computers,0.0,0.0,False
+construction | electronics,computers | electronics,0.3333333333333333,0.3645833333333333,True
+construction | electronics,construction,0.5,0.5104166666666666,True
+construction | electronics,electronics,0.5,0.4895833333333333,True
+construction | electronics,electronics | furniture,0.3333333333333333,0.3854166666666667,True
+construction | electronics,electronics | kids,0.3333333333333333,0.3229166666666667,False
+construction | electronics,furniture,0.0,0.0,False
+construction | electronics,kids,0.0,0.0,False
+construction | electronics,medicine,0.0,0.0,False
+construction | electronics,sport,0.0,0.0,False
+electronics | furniture,accessories,0.0,0.0,False
+electronics | furniture,apparel,0.0,0.0,False
+electronics | furniture,apparel | electronics,0.3333333333333333,0.375,True
+electronics | furniture,appliances,0.0,0.0,False
+electronics | furniture,appliances | computers,0.0,0.0,False
+electronics | furniture,appliances | electronics,0.3333333333333333,0.3645833333333333,True
+electronics | furniture,auto,0.0,0.0,False
+electronics | furniture,auto | electronics,0.3333333333333333,0.375,True
+electronics | furniture,computers,0.0,0.0,False
+electronics | furniture,computers | electronics,0.3333333333333333,0.4166666666666667,True
+electronics | furniture,construction,0.0,0.0,False
+electronics | furniture,electronics,0.5,0.5416666666666666,True
+electronics | furniture,furniture,0.5,0.4583333333333333,False
+electronics | furniture,kids,0.0,0.0,False
+electronics | furniture,medicine,0.0,0.0,False
+electronics | furniture,sport,0.0,0.0,False
+electronics | kids,accessories,0.0,0.0,False
+electronics | kids,apparel,0.0,0.0,False
+electronics | kids,apparel | electronics,0.3333333333333333,0.34375,False
+electronics | kids,appliances,0.0,0.0,False
+electronics | kids,appliances | computers,0.0,0.0,False
+electronics | kids,appliances | electronics,0.3333333333333333,0.375,True
+electronics | kids,auto,0.0,0.0,False
+electronics | kids,auto | electronics,0.3333333333333333,0.3229166666666667,False
+electronics | kids,computers,0.0,0.0,False
+electronics | kids,computers | electronics,0.3333333333333333,0.3541666666666667,False
+electronics | kids,construction,0.0,0.0,False
+electronics | kids,electronics,0.5,0.5104166666666666,True
+electronics | kids,electronics | furniture,0.3333333333333333,0.3854166666666667,False
+electronics | kids,furniture,0.0,0.0,False
+electronics | kids,kids,0.5,0.4895833333333333,True
+electronics | kids,medicine,0.0,0.0,False
+electronics | kids,sport,0.0,0.0,False
+furniture,appliances,0.0,0.0,False
+furniture,auto,0.0,0.0,False
+furniture,computers,0.0,0.0,False
+furniture,electronics,0.0,0.0,False
+kids,apparel,0.0,0.0,False
+kids,appliances,0.0,0.0,False
+kids,auto,0.0,0.0,False
+kids,computers,0.0,0.0,False
+kids,construction,0.0,0.0,False
+kids,electronics,0.0,0.0,False
+kids,furniture,0.0,0.0,False
+medicine,accessories,0.0,0.0,False
+medicine,apparel,0.0,0.0,False
+medicine,apparel | electronics,0.0,0.0,False
+medicine,appliances,0.0,0.0,False
+medicine,appliances | electronics,0.0,0.0,False
+medicine,auto,0.0,0.0,False
+medicine,auto | electronics,0.0,0.0,False
+medicine,computers,0.0,0.0,False
+medicine,computers | electronics,0.0,0.0,False
+medicine,construction,0.0,0.0,False
+medicine,electronics,0.0,0.0,False
+medicine,furniture,0.0,0.0,False
+medicine,kids,0.0,0.0,False
+medicine,sport,0.0,0.0,False
+sport,accessories,0.0,0.0,False
+sport,apparel,0.0,0.0,False
+sport,appliances,0.0,0.0,False
+sport,appliances | electronics,0.0,0.0,False
+sport,auto,0.0,0.0,False
+sport,computers,0.0,0.0,False
+sport,construction,0.0,0.0,False
+sport,electronics,0.0,0.0,False
+sport,furniture,0.0,0.0,False
+sport,kids,0.0,0.0,False

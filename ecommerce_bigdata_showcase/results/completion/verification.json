@@ -1,0 +1,26 @@
+{
+  "fixture_cases": 144,
+  "rows_checked": 42349874,
+  "mining_comparison_scenarios": 30,
+  "classifiers_checked": 12,
+  "cluster_methods_checked": 6,
+  "tests": [
+    "random and hand-built miner fixtures with exhaustive counts",
+    "Phase 6 event and revenue totals",
+    "full exact duplicate check",
+    "saved K-Means populations",
+    "historical and new aggregate totals",
+    "temporal split and confusion matrices",
+    "DBSCAN core, border and noise arithmetic",
+    "distance and threshold-gate fixtures",
+    "finite difference gradient and inverse Haar checks"
+  ],
+  "runtime": {
+    "python": "3.14.3",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "spark_master": "local[3]"
+  }
+}

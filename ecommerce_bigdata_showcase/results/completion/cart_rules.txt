@@ -1,0 +1,163 @@
+|--- category_electronics <= 0.50
+|   |--- category_apparel <= 0.50
+|   |   |--- hour <= 12.50
+|   |   |   |--- category_appliances <= 0.50
+|   |   |   |   |--- hour <= 1.50
+|   |   |   |   |   |--- log_price <= 4.36
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- log_price >  4.36
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- hour >  1.50
+|   |   |   |   |   |--- log_price <= 6.14
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- log_price >  6.14
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |--- category_appliances >  0.50
+|   |   |   |   |--- log_price <= 6.19
+|   |   |   |   |   |--- log_price <= 3.57
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- log_price >  3.57
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- log_price >  6.19
+|   |   |   |   |   |--- log_price <= 6.47
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- log_price >  6.47
+|   |   |   |   |   |   |--- class: 0
+|   |   |--- hour >  12.50
+|   |   |   |--- log_price <= 5.13
+|   |   |   |   |--- brand_cordiant <= 0.50
+|   |   |   |   |   |--- hour <= 18.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- hour >  18.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- brand_cordiant >  0.50
+|   |   |   |   |   |--- hour <= 15.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- hour >  15.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |--- log_price >  5.13
+|   |   |   |   |--- hour <= 13.50
+|   |   |   |   |   |--- category_computers <= 0.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- category_computers >  0.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- hour >  13.50
+|   |   |   |   |   |--- log_price <= 7.21
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- log_price >  7.21
+|   |   |   |   |   |   |--- class: 0
+|   |--- category_apparel >  0.50
+|   |   |--- hour <= 7.50
+|   |   |   |--- log_price <= 4.18
+|   |   |   |   |--- class: 0
+|   |   |   |--- log_price >  4.18
+|   |   |   |   |--- log_price <= 4.50
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- log_price >  4.50
+|   |   |   |   |   |--- class: 0
+|   |   |--- hour >  7.50
+|   |   |   |--- hour <= 14.50
+|   |   |   |   |--- log_price <= 3.85
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- log_price >  3.85
+|   |   |   |   |   |--- log_price <= 4.26
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- log_price >  4.26
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |--- hour >  14.50
+|   |   |   |   |--- log_price <= 3.97
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- log_price >  3.97
+|   |   |   |   |   |--- log_price <= 4.46
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- log_price >  4.46
+|   |   |   |   |   |   |--- class: 0
+|--- category_electronics >  0.50
+|   |--- hour <= 12.50
+|   |   |--- brand_samsung <= 0.50
+|   |   |   |--- brand_apple <= 0.50
+|   |   |   |   |--- log_price <= 5.68
+|   |   |   |   |   |--- hour <= 1.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- hour >  1.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- log_price >  5.68
+|   |   |   |   |   |--- hour <= 11.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- hour >  11.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |--- brand_apple >  0.50
+|   |   |   |   |--- hour <= 3.50
+|   |   |   |   |   |--- hour <= 2.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- hour >  2.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- hour >  3.50
+|   |   |   |   |   |--- log_price <= 6.29
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- log_price >  6.29
+|   |   |   |   |   |   |--- class: 0
+|   |   |--- brand_samsung >  0.50
+|   |   |   |--- log_price <= 5.68
+|   |   |   |   |--- hour <= 2.50
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- hour >  2.50
+|   |   |   |   |   |--- log_price <= 5.66
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- log_price >  5.66
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |--- log_price >  5.68
+|   |   |   |   |--- weekend <= 0.50
+|   |   |   |   |   |--- hour <= 9.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- hour >  9.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- weekend >  0.50
+|   |   |   |   |   |--- log_price <= 6.46
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- log_price >  6.46
+|   |   |   |   |   |   |--- class: 0
+|   |--- hour >  12.50
+|   |   |--- brand_samsung <= 0.50
+|   |   |   |--- brand_apple <= 0.50
+|   |   |   |   |--- log_price <= 6.19
+|   |   |   |   |   |--- log_price <= 3.18
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- log_price >  3.18
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- log_price >  6.19
+|   |   |   |   |   |--- log_price <= 6.71
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- log_price >  6.71
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |--- brand_apple >  0.50
+|   |   |   |   |--- log_price <= 6.29
+|   |   |   |   |   |--- log_price <= 5.89
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- log_price >  5.89
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- log_price >  6.29
+|   |   |   |   |   |--- log_price <= 6.59
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- log_price >  6.59
+|   |   |   |   |   |   |--- class: 0
+|   |   |--- brand_samsung >  0.50
+|   |   |   |--- log_price <= 5.53
+|   |   |   |   |--- log_price <= 5.53
+|   |   |   |   |   |--- weekend <= 0.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- weekend >  0.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- log_price >  5.53
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- log_price >  5.53
+|   |   |   |   |--- log_price <= 6.46
+|   |   |   |   |   |--- log_price <= 6.30
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- log_price >  6.30
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- log_price >  6.46
+|   |   |   |   |   |--- log_price <= 6.67
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- log_price >  6.67
+|   |   |   |   |   |   |--- class: 0

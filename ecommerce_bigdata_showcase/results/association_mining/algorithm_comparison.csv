@@ -1,0 +1,4 @@
+min_support,apriori_frequent_itemsets,fpgrowth_frequent_itemsets,apriori_runtime_seconds,fpgrowth_runtime_seconds,apriori_rules,apriori_rules_lift_gt_1
+0.001,138,138,3.3520870208740234,4.5434181690216064,11,4
+0.002,97,97,2.8194639682769775,3.4095239639282227,6,2
+0.005,61,61,1.7709369659423828,2.807419776916504,5,2

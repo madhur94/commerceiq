@@ -50,7 +50,7 @@ export const TopNav: React.FC<TopNavProps> = ({
         {/* Audit verification tag */}
         <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-accent-emerald/10 border border-accent-emerald/20 text-accent-emerald">
           <ShieldCheck className="w-3.5 h-3.5" />
-          <span className="hidden md:inline">Phase 7 Verified</span>
+          <span className="hidden md:inline">ASBD Suite Verified</span>
           <span className="md:hidden">Verified</span>
         </div>
       </div>

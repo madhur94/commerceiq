@@ -5,12 +5,18 @@
 **/coverage/
 **/.vercel/
 
-# Python
+# Python & Environments
 **/__pycache__/
+.venv/
 **/.venv/
+venv/
+**/venv/
 **/*.pyc
 
-# Secrets
+# Untracked Reference / Working Directories
+teammate_updated/
+
+# Secrets & Credentials
 .env
 .env.*
 !.env.example
@@ -19,27 +25,39 @@
 !**/.env.example
 *.pem
 *.key
+*.p12
+credentials.json
+*serviceAccount*.json
 
-# Large raw/processed datasets
+# Unnecessary Raw Datasets & Archives
 *.parquet
 *.snappy
 *.arrow
 *.feather
 *.csv.gz
 *.csv.zip
+*.tar.gz
+*.tgz
 *.h5
 *.hdf5
+2019-Oct.csv
+2019-Nov.csv
 
-# Temporary files
+# Temporary Files, Logs & Browser QA Artifacts
 *.log
+**/*.log
 *.tmp
+playwright-report/
+test-results/
+tmp_screenshots/
 
-# macOS metadata
+# macOS Metadata
 .DS_Store
 **/.DS_Store
 __MACOSX/
+**/__MACOSX/
 **/._*
 
-# TypeScript generated caches
+# TypeScript Generated Caches
 *.tsbuildinfo
 frontend/ml_continue_chat.txt

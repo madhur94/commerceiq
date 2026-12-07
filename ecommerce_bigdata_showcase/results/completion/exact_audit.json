@@ -1,0 +1,24 @@
+{
+  "duplicate_groups": 0,
+  "extra_rows": 0,
+  "columns": [
+    "event_time",
+    "event_type",
+    "product_id",
+    "category_id",
+    "main_category",
+    "brand",
+    "price",
+    "price_log",
+    "user_id",
+    "user_session",
+    "event_date",
+    "event_hour",
+    "day_of_week",
+    "event_month",
+    "is_purchase",
+    "revenue"
+  ],
+  "input": "hdfs:///ecommerce/processed/ecommerce_oct_2019_phase6",
+  "seconds": 55.37
+}

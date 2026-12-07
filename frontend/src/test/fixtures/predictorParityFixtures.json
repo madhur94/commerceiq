@@ -1,0 +1,758 @@
+[
+  {
+    "input": {
+      "price": 179.84,
+      "hour": 14,
+      "weekday": 2,
+      "event": "view",
+      "category": "electronics",
+      "brand": "apple"
+    },
+    "expected": {
+      "cartProb": 0.08391608391608392,
+      "nbProb": 0.11887636174610289
+    }
+  },
+  {
+    "input": {
+      "price": 179.84,
+      "hour": 14,
+      "weekday": 2,
+      "event": "cart",
+      "category": "electronics",
+      "brand": "apple"
+    },
+    "expected": {
+      "cartProb": 0.08391608391608392,
+      "nbProb": 0.656851825712124
+    }
+  },
+  {
+    "input": {
+      "price": 179.84,
+      "hour": 21,
+      "weekday": 4,
+      "event": "view",
+      "category": "Unknown",
+      "brand": "Unknown"
+    },
+    "expected": {
+      "cartProb": 0.03482314230874692,
+      "nbProb": 0.03131394183246768
+    }
+  },
+  {
+    "input": {
+      "price": 54.0299,
+      "hour": 0,
+      "weekday": 1,
+      "event": "view",
+      "category": "apparel",
+      "brand": "Other"
+    },
+    "expected": {
+      "cartProb": 0.01818181818181818,
+      "nbProb": 0.012511404568662971
+    }
+  },
+  {
+    "input": {
+      "price": 54.03,
+      "hour": 0,
+      "weekday": 1,
+      "event": "view",
+      "category": "apparel",
+      "brand": "Other"
+    },
+    "expected": {
+      "cartProb": 0.01818181818181818,
+      "nbProb": 0.01247777684350303
+    }
+  },
+  {
+    "input": {
+      "price": 54.0301,
+      "hour": 0,
+      "weekday": 1,
+      "event": "view",
+      "category": "apparel",
+      "brand": "Other"
+    },
+    "expected": {
+      "cartProb": 0.01818181818181818,
+      "nbProb": 0.01247777684350303
+    }
+  },
+  {
+    "input": {
+      "price": 130.71,
+      "hour": 6,
+      "weekday": 7,
+      "event": "cart",
+      "category": "appliances",
+      "brand": "bosch"
+    },
+    "expected": {
+      "cartProb": 0.08533145275035262,
+      "nbProb": 0.606461763788801
+    }
+  },
+  {
+    "input": {
+      "price": 231.64,
+      "hour": 12,
+      "weekday": 3,
+      "event": "view",
+      "category": "computers",
+      "brand": "samsung"
+    },
+    "expected": {
+      "cartProb": 0.06287749728976305,
+      "nbProb": 0.07132038240938901
+    }
+  },
+  {
+    "input": {
+      "price": 463.31,
+      "hour": 18,
+      "weekday": 5,
+      "event": "cart",
+      "category": "furniture",
+      "brand": "xiaomi"
+    },
+    "expected": {
+      "cartProb": 0.03482314230874692,
+      "nbProb": 0.35890722486466914
+    }
+  },
+  {
+    "input": {
+      "price": 100.0,
+      "hour": 5,
+      "weekday": 2,
+      "event": "view",
+      "category": "auto",
+      "brand": "cordiant"
+    },
+    "expected": {
+      "cartProb": 0.06287749728976305,
+      "nbProb": 0.06636973452984563
+    }
+  },
+  {
+    "input": {
+      "price": 100.0,
+      "hour": 6,
+      "weekday": 2,
+      "event": "view",
+      "category": "auto",
+      "brand": "cordiant"
+    },
+    "expected": {
+      "cartProb": 0.06287749728976305,
+      "nbProb": 0.07900287054946402
+    }
+  },
+  {
+    "input": {
+      "price": 100.0,
+      "hour": 11,
+      "weekday": 6,
+      "event": "cart",
+      "category": "electronics",
+      "brand": "sony"
+    },
+    "expected": {
+      "cartProb": 0.09997531473710194,
+      "nbProb": 0.5821671860401888
+    }
+  },
+  {
+    "input": {
+      "price": 100.0,
+      "hour": 12,
+      "weekday": 6,
+      "event": "cart",
+      "category": "electronics",
+      "brand": "sony"
+    },
+    "expected": {
+      "cartProb": 0.09997531473710194,
+      "nbProb": 0.4656339108139664
+    }
+  },
+  {
+    "input": {
+      "price": 100.0,
+      "hour": 17,
+      "weekday": 1,
+      "event": "view",
+      "category": "electronics",
+      "brand": "huawei"
+    },
+    "expected": {
+      "cartProb": 0.053358443188951665,
+      "nbProb": 0.07451583732730359
+    }
+  },
+  {
+    "input": {
+      "price": 100.0,
+      "hour": 18,
+      "weekday": 1,
+      "event": "view",
+      "category": "electronics",
+      "brand": "huawei"
+    },
+    "expected": {
+      "cartProb": 0.053358443188951665,
+      "nbProb": 0.07626778060045859
+    }
+  },
+  {
+    "input": {
+      "price": 100.0,
+      "hour": 23,
+      "weekday": 7,
+      "event": "cart",
+      "category": "electronics",
+      "brand": "lg"
+    },
+    "expected": {
+      "cartProb": 0.053358443188951665,
+      "nbProb": 0.4775912595218
+    }
+  },
+  {
+    "input": {
+      "price": 250.0,
+      "hour": 10,
+      "weekday": 4,
+      "event": "view",
+      "category": "unseen_cat",
+      "brand": "unseen_brand"
+    },
+    "expected": {
+      "cartProb": 0.06287749728976305,
+      "nbProb": 0.04816841152733655
+    }
+  },
+  {
+    "input": {
+      "price": 250.0,
+      "hour": 10,
+      "weekday": 4,
+      "event": "cart",
+      "category": "Other",
+      "brand": "Other"
+    },
+    "expected": {
+      "cartProb": 0.06287749728976305,
+      "nbProb": 0.41793053020187093
+    }
+  },
+  {
+    "input": {
+      "price": 250.0,
+      "hour": 10,
+      "weekday": 4,
+      "event": "view",
+      "category": "Unknown",
+      "brand": "lucente"
+    },
+    "expected": {
+      "cartProb": 0.06287749728976305,
+      "nbProb": 0.07397161132259346
+    }
+  },
+  {
+    "input": {
+      "price": 0.01,
+      "hour": 8,
+      "weekday": 2,
+      "event": "view",
+      "category": "Unknown",
+      "brand": "Unknown"
+    },
+    "expected": {
+      "cartProb": 0.06287749728976305,
+      "nbProb": 0.03477280119700284
+    }
+  },
+  {
+    "input": {
+      "price": 0.79,
+      "hour": 8,
+      "weekday": 2,
+      "event": "view",
+      "category": "Unknown",
+      "brand": "Unknown"
+    },
+    "expected": {
+      "cartProb": 0.06287749728976305,
+      "nbProb": 0.03477280119700284
+    }
+  },
+  {
+    "input": {
+      "price": 2574.07,
+      "hour": 15,
+      "weekday": 4,
+      "event": "cart",
+      "category": "electronics",
+      "brand": "apple"
+    },
+    "expected": {
+      "cartProb": 0.06736035049288061,
+      "nbProb": 0.5980716199752626
+    }
+  },
+  {
+    "input": {
+      "price": 5000.0,
+      "hour": 15,
+      "weekday": 4,
+      "event": "cart",
+      "category": "electronics",
+      "brand": "apple"
+    },
+    "expected": {
+      "cartProb": 0.06736035049288061,
+      "nbProb": 0.5980716199752626
+    }
+  },
+  {
+    "input": {
+      "price": 10000.0,
+      "hour": 23,
+      "weekday": 1,
+      "event": "view",
+      "category": "computers",
+      "brand": "Other"
+    },
+    "expected": {
+      "cartProb": 0.00847457627118644,
+      "nbProb": 0.03006086435060325
+    }
+  },
+  {
+    "input": {
+      "price": 357.8,
+      "hour": 16,
+      "weekday": 5,
+      "event": "view",
+      "category": "auto",
+      "brand": "xiaomi"
+    },
+    "expected": {
+      "cartProb": 0.03482314230874692,
+      "nbProb": 0.05959476584909885
+    }
+  },
+  {
+    "input": {
+      "price": 1864.64,
+      "hour": 13,
+      "weekday": 7,
+      "event": "cart",
+      "category": "Other",
+      "brand": "cordiant"
+    },
+    "expected": {
+      "cartProb": 0.04395604395604396,
+      "nbProb": 0.3789253614902174
+    }
+  },
+  {
+    "input": {
+      "price": 8.1,
+      "hour": 2,
+      "weekday": 1,
+      "event": "cart",
+      "category": "apparel",
+      "brand": "samsung"
+    },
+    "expected": {
+      "cartProb": 0.01818181818181818,
+      "nbProb": 0.27841840299388754
+    }
+  },
+  {
+    "input": {
+      "price": 34.96,
+      "hour": 21,
+      "weekday": 4,
+      "event": "cart",
+      "category": "auto",
+      "brand": "lucente"
+    },
+    "expected": {
+      "cartProb": 0.0642781875658588,
+      "nbProb": 0.3908047566655915
+    }
+  },
+  {
+    "input": {
+      "price": 754.91,
+      "hour": 11,
+      "weekday": 7,
+      "event": "cart",
+      "category": "sport",
+      "brand": "Other"
+    },
+    "expected": {
+      "cartProb": 0.03656998738965952,
+      "nbProb": 0.37753080543329437
+    }
+  },
+  {
+    "input": {
+      "price": 229.42,
+      "hour": 10,
+      "weekday": 1,
+      "event": "cart",
+      "category": "computers",
+      "brand": "samsung"
+    },
+    "expected": {
+      "cartProb": 0.06287749728976305,
+      "nbProb": 0.6543641594095008
+    }
+  },
+  {
+    "input": {
+      "price": 423.09,
+      "hour": 20,
+      "weekday": 6,
+      "event": "cart",
+      "category": "Unknown",
+      "brand": "nokia"
+    },
+    "expected": {
+      "cartProb": 0.03482314230874692,
+      "nbProb": 0.35538406016142265
+    }
+  },
+  {
+    "input": {
+      "price": 1106.85,
+      "hour": 14,
+      "weekday": 4,
+      "event": "view",
+      "category": "furniture",
+      "brand": "xiaomi"
+    },
+    "expected": {
+      "cartProb": 0.03482314230874692,
+      "nbProb": 0.03705282237793416
+    }
+  },
+  {
+    "input": {
+      "price": 1663.57,
+      "hour": 3,
+      "weekday": 4,
+      "event": "cart",
+      "category": "furniture",
+      "brand": "sony"
+    },
+    "expected": {
+      "cartProb": 0.03656998738965952,
+      "nbProb": 0.3665847690880017
+    }
+  },
+  {
+    "input": {
+      "price": 776.3,
+      "hour": 13,
+      "weekday": 5,
+      "event": "cart",
+      "category": "sport",
+      "brand": "sony"
+    },
+    "expected": {
+      "cartProb": 0.04395604395604396,
+      "nbProb": 0.3045558542837806
+    }
+  },
+  {
+    "input": {
+      "price": 2415.62,
+      "hour": 18,
+      "weekday": 2,
+      "event": "view",
+      "category": "Unknown",
+      "brand": "nokia"
+    },
+    "expected": {
+      "cartProb": 0.00847457627118644,
+      "nbProb": 0.0314807232411604
+    }
+  },
+  {
+    "input": {
+      "price": 1569.89,
+      "hour": 21,
+      "weekday": 1,
+      "event": "cart",
+      "category": "Other",
+      "brand": "bosch"
+    },
+    "expected": {
+      "cartProb": 0.00847457627118644,
+      "nbProb": 0.3201210234928474
+    }
+  },
+  {
+    "input": {
+      "price": 1446.6,
+      "hour": 7,
+      "weekday": 7,
+      "event": "view",
+      "category": "Other",
+      "brand": "Other"
+    },
+    "expected": {
+      "cartProb": 0.03656998738965952,
+      "nbProb": 0.04099476876108623
+    }
+  },
+  {
+    "input": {
+      "price": 1408.48,
+      "hour": 17,
+      "weekday": 3,
+      "event": "cart",
+      "category": "computers",
+      "brand": "sony"
+    },
+    "expected": {
+      "cartProb": 0.00847457627118644,
+      "nbProb": 0.3311409376263648
+    }
+  },
+  {
+    "input": {
+      "price": 2399.51,
+      "hour": 16,
+      "weekday": 6,
+      "event": "cart",
+      "category": "furniture",
+      "brand": "lucente"
+    },
+    "expected": {
+      "cartProb": 0.00847457627118644,
+      "nbProb": 0.33060883786296247
+    }
+  },
+  {
+    "input": {
+      "price": 607.99,
+      "hour": 8,
+      "weekday": 1,
+      "event": "view",
+      "category": "appliances",
+      "brand": "Other"
+    },
+    "expected": {
+      "cartProb": 0.03333333333333333,
+      "nbProb": 0.06520101539116865
+    }
+  },
+  {
+    "input": {
+      "price": 2646.18,
+      "hour": 14,
+      "weekday": 7,
+      "event": "cart",
+      "category": "electronics",
+      "brand": "cordiant"
+    },
+    "expected": {
+      "cartProb": 0.0,
+      "nbProb": 0.5697039940555095
+    }
+  },
+  {
+    "input": {
+      "price": 780.7,
+      "hour": 15,
+      "weekday": 4,
+      "event": "cart",
+      "category": "furniture",
+      "brand": "sony"
+    },
+    "expected": {
+      "cartProb": 0.03482314230874692,
+      "nbProb": 0.3039861343740746
+    }
+  },
+  {
+    "input": {
+      "price": 1991.86,
+      "hour": 1,
+      "weekday": 7,
+      "event": "cart",
+      "category": "electronics",
+      "brand": "samsung"
+    },
+    "expected": {
+      "cartProb": 0.064,
+      "nbProb": 0.7007015497790553
+    }
+  },
+  {
+    "input": {
+      "price": 2750.48,
+      "hour": 3,
+      "weekday": 4,
+      "event": "cart",
+      "category": "Other",
+      "brand": "bosch"
+    },
+    "expected": {
+      "cartProb": 0.03656998738965952,
+      "nbProb": 0.375986645020692
+    }
+  },
+  {
+    "input": {
+      "price": 2901.82,
+      "hour": 23,
+      "weekday": 4,
+      "event": "view",
+      "category": "computers",
+      "brand": "samsung"
+    },
+    "expected": {
+      "cartProb": 0.00847457627118644,
+      "nbProb": 0.06180490237779052
+    }
+  },
+  {
+    "input": {
+      "price": 1110.7,
+      "hour": 6,
+      "weekday": 6,
+      "event": "cart",
+      "category": "appliances",
+      "brand": "samsung"
+    },
+    "expected": {
+      "cartProb": 0.007936507936507936,
+      "nbProb": 0.6777798600949814
+    }
+  },
+  {
+    "input": {
+      "price": 2749.48,
+      "hour": 2,
+      "weekday": 1,
+      "event": "cart",
+      "category": "sport",
+      "brand": "apple"
+    },
+    "expected": {
+      "cartProb": 0.03656998738965952,
+      "nbProb": 0.4784962725744022
+    }
+  },
+  {
+    "input": {
+      "price": 1830.6,
+      "hour": 6,
+      "weekday": 2,
+      "event": "view",
+      "category": "Unknown",
+      "brand": "sony"
+    },
+    "expected": {
+      "cartProb": 0.03656998738965952,
+      "nbProb": 0.05579254785826672
+    }
+  },
+  {
+    "input": {
+      "price": 2869.12,
+      "hour": 21,
+      "weekday": 7,
+      "event": "cart",
+      "category": "appliances",
+      "brand": "Unknown"
+    },
+    "expected": {
+      "cartProb": 0.00847457627118644,
+      "nbProb": 0.3291539528394336
+    }
+  },
+  {
+    "input": {
+      "price": 940.67,
+      "hour": 18,
+      "weekday": 5,
+      "event": "cart",
+      "category": "appliances",
+      "brand": "sony"
+    },
+    "expected": {
+      "cartProb": 0.03482314230874692,
+      "nbProb": 0.42287874126285707
+    }
+  },
+  {
+    "input": {
+      "price": 669.17,
+      "hour": 18,
+      "weekday": 2,
+      "event": "cart",
+      "category": "apparel",
+      "brand": "lucente"
+    },
+    "expected": {
+      "cartProb": 0.017045454545454544,
+      "nbProb": 0.16495705532523233
+    }
+  },
+  {
+    "input": {
+      "price": 2005.83,
+      "hour": 4,
+      "weekday": 7,
+      "event": "cart",
+      "category": "sport",
+      "brand": "lucente"
+    },
+    "expected": {
+      "cartProb": 0.03656998738965952,
+      "nbProb": 0.3985548047765701
+    }
+  },
+  {
+    "input": {
+      "price": 1171.53,
+      "hour": 4,
+      "weekday": 5,
+      "event": "view",
+      "category": "furniture",
+      "brand": "Unknown"
+    },
+    "expected": {
+      "cartProb": 0.03656998738965952,
+      "nbProb": 0.02633640841407448
+    }
+  },
+  {
+    "input": {
+      "price": 2876.49,
+      "hour": 12,
+      "weekday": 1,
+      "event": "view",
+      "category": "electronics",
+      "brand": "Other"
+    },
+    "expected": {
+      "cartProb": 0.015267175572519083,
+      "nbProb": 0.054833788876501345
+    }
+  }
+]

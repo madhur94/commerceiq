@@ -7,6 +7,8 @@ export type RouteId =
   | 'customer-intelligence'
   | 'data-explorer'
   | 'ml-insights'
+  | 'pattern-mining'
+  | 'purchase-predictor'
   | 'data-pipeline';
 
 export interface NavItemConfig {

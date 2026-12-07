@@ -1,0 +1,81 @@
+[
+  {
+    "output": "user_features_corrected",
+    "rows": 3021435,
+    "distinct_users": 3021435,
+    "columns": [
+      "user_id",
+      "total_events",
+      "views",
+      "carts",
+      "purchases",
+      "total_revenue",
+      "avg_price",
+      "max_price",
+      "sessions",
+      "unique_products",
+      "unique_categories",
+      "view_to_cart_rate",
+      "view_to_purchase_rate",
+      "cart_to_purchase_rate",
+      "events_per_session"
+    ]
+  },
+  {
+    "output": "pca_user_features_7",
+    "rows": 3021435,
+    "distinct_users": 3021435,
+    "columns": [
+      "user_id",
+      "PC1",
+      "PC2",
+      "PC3",
+      "PC4",
+      "PC5",
+      "PC6",
+      "PC7"
+    ]
+  },
+  {
+    "output": "kmeans_user_clusters",
+    "rows": 3021435,
+    "distinct_users": 3021435,
+    "columns": [
+      "user_id",
+      "cluster"
+    ],
+    "clusters": [
+      {
+        "cluster": 0,
+        "count": 251346
+      },
+      {
+        "cluster": 1,
+        "count": 2770088
+      },
+      {
+        "cluster": 2,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "output": "kmeans_user_clusters_k2",
+    "rows": 3021434,
+    "distinct_users": 3021434,
+    "columns": [
+      "user_id",
+      "cluster"
+    ],
+    "clusters": [
+      {
+        "cluster": 0,
+        "count": 250388
+      },
+      {
+        "cluster": 1,
+        "count": 2771046
+      }
+    ]
+  }
+]

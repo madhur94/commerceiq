@@ -5,6 +5,8 @@ import {
   Users,
   TableProperties,
   Binary,
+  Network,
+  Calculator,
   GitBranch,
   ChevronLeft,
   ChevronRight,
@@ -13,6 +15,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/utils/cn';
 import { SidebarNavItem } from './SidebarNavItem';
+import type { LucideIcon } from 'lucide-react';
 
 export interface SidebarProps {
   collapsed: boolean;
@@ -20,8 +23,6 @@ export interface SidebarProps {
   mobileOpen: boolean;
   onCloseMobile: () => void;
 }
-
-import type { LucideIcon } from 'lucide-react';
 
 export const NAV_ITEMS: Array<{
   id: string;
@@ -50,7 +51,7 @@ export const NAV_ITEMS: Array<{
     label: 'Customer Intelligence',
     path: '/customer-intelligence',
     icon: Users,
-    description: 'K-Means behavioral clusters and user activity tiers',
+    description: 'K-Means clusters, sample linkages, DBSCAN, and distance metrics',
   },
   {
     id: 'data-explorer',
@@ -64,14 +65,28 @@ export const NAV_ITEMS: Array<{
     label: 'ML Insights',
     path: '/ml-insights',
     icon: Binary,
-    description: 'PCA variance breakdown, scree analysis, and model validation',
+    description: 'PCA, 12-classifier benchmark, evolutionary learning, and MLFF',
+  },
+  {
+    id: 'pattern-mining',
+    label: 'Pattern Mining',
+    path: '/pattern-mining',
+    icon: Network,
+    description: '7 frequent miners, A-Close, Pincer-Search, rules, and MinHash/LSH',
+  },
+  {
+    id: 'purchase-predictor',
+    label: 'Purchase Predictor',
+    path: '/purchase-predictor',
+    icon: Calculator,
+    description: 'Client-side CART and Categorical Naive Bayes session scoring',
   },
   {
     id: 'data-pipeline',
     label: 'Data Pipeline',
     path: '/data-pipeline',
     icon: GitBranch,
-    description: 'Spark/HDFS architecture, cleaning audits, and gallery',
+    description: 'Spark/HDFS architecture, exact audit, wavelets, and gallery',
   },
 ];
 
@@ -116,7 +131,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 CommerceIQ
               </span>
               <span className="text-[10px] text-text-muted truncate">
-                Intelligence Suite
+                ASBD Analytics Suite
               </span>
             </div>
           </div>

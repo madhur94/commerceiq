@@ -11,6 +11,7 @@ import {
   PcaExplainerStepper,
   KMeansModelExplorer,
   OutlierCaseStudyPanel,
+  SampleClusteringPanel,
 } from '@/components/customer';
 import { Users, Award, Sparkles, TrendingUp } from 'lucide-react';
 import { kmeansClusters } from '@/data';
@@ -27,7 +28,7 @@ export const CustomerIntelligenceView: React.FC = () => {
       <PageHeader
         title="Customer Intelligence & Behavioral Segments"
         category="Behavioral Analytics · Machine Learning"
-        description="Unsupervised behavioral segmentation, multidimensional cohort comparisons, engagement frequency spectrum, and mathematical ML explainability across 3,021,434 verified customers."
+        description="Unsupervised behavioral segmentation, multidimensional cohort comparisons, engagement frequency spectrum, mathematical ML explainability across 3,021,434 verified customers, and sample-based hierarchical/density clustering."
         badge={<StatusIndicator status="verified" label="K=2 Model Grounded" />}
       />
 
@@ -89,12 +90,15 @@ export const CustomerIntelligenceView: React.FC = () => {
       {/* SECTION G: EXTREME OUTLIER INVESTIGATION */}
       <OutlierCaseStudyPanel />
 
-      {/* SECTION H: METHODOLOGICAL TRANSPARENCY & RESEARCH BOUNDARIES */}
+      {/* SECTION H: SAMPLE-BASED HIERARCHICAL, DIVISIVE, DBSCAN & DISTANCE GEOMETRY */}
+      <SampleClusteringPanel />
+
+      {/* SECTION I: METHODOLOGICAL TRANSPARENCY & RESEARCH BOUNDARIES */}
       <NoticeBanner
         type="info"
         title="Machine Learning & Behavioral Boundaries"
-        message="Cluster labels reflect observed aggregate engagement patterns in the October 2019 event log. Unsupervised clustering groups users by geometric similarity in standardized PCA space without inferring demographic attributes or deterministic individual intent."
-        expandableDetails="All metrics represent descriptive, unsupervised statistical groupings from historical PySpark logs. No predictive conversion models, speculative customer lifetime values, or synthetic customer feature profiles are simulated. The K=2 model represents an objective statistical summary of behavioral dispersion across the 3.02M analyzed user base."
+        message="Sections A–G summarize unsupervised groupings across the full 3,021,434 analyzed user population in standardized PCA space. Section H evaluates hierarchical linkages, divisive clustering, and DBSCAN on a bounded 2,500-user sample. For supervised first-event session prediction, visit ML Insights or the Purchase Predictor."
+        expandableDetails="All metrics represent historical PySpark and Python analytical outputs without demographic inference. No synthetic customer lifetime values or unverified cluster profiles are generated."
         className="mb-8"
       />
     </PageTransition>

@@ -19,6 +19,12 @@ const DataExplorerView = lazy(() =>
 const MLInsightsView = lazy(() =>
   import('@/views/MLInsightsView').then((m) => ({ default: m.MLInsightsView }))
 );
+const PatternMiningView = lazy(() =>
+  import('@/views/PatternMiningView').then((m) => ({ default: m.PatternMiningView }))
+);
+const PurchasePredictorView = lazy(() =>
+  import('@/views/PurchasePredictorView').then((m) => ({ default: m.PurchasePredictorView }))
+);
 const DataPipelineView = lazy(() =>
   import('@/views/DataPipelineView').then((m) => ({ default: m.DataPipelineView }))
 );
@@ -78,6 +84,22 @@ export const router = createBrowserRouter([
         ),
       },
       {
+        path: 'pattern-mining',
+        element: (
+          <SuspenseWrapper>
+            <PatternMiningView />
+          </SuspenseWrapper>
+        ),
+      },
+      {
+        path: 'purchase-predictor',
+        element: (
+          <SuspenseWrapper>
+            <PurchasePredictorView />
+          </SuspenseWrapper>
+        ),
+      },
+      {
         path: 'data-pipeline',
         element: (
           <SuspenseWrapper>
@@ -100,6 +122,14 @@ export const router = createBrowserRouter([
       {
         path: 'ml',
         element: <Navigate to="/ml-insights" replace />,
+      },
+      {
+        path: 'mining',
+        element: <Navigate to="/pattern-mining" replace />,
+      },
+      {
+        path: 'predict',
+        element: <Navigate to="/purchase-predictor" replace />,
       },
       {
         path: 'pipeline',

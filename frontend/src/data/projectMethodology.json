@@ -170,5 +170,90 @@
       "Documentation suite: Comprehensive architectural audit reports maintained in docs/commerceiq/"
     ],
     "related_route": "/data-pipeline"
+  },
+  {
+    "step_number": 11,
+    "title": "Exact Phase 6 Audit & Signal Preprocessing",
+    "phase_label": "Phase 6 & 9: Verification & Reduction",
+    "summary": "Verified 0 duplicate groups across all 42,349,874 saved Phase 6 rows (16 columns) alongside equal-width/frequency smoothing, Haar wavelet compression, and a 5x14 weekly session cube.",
+    "key_points": [
+      "Full-corpus Phase 6 Parquet audit completed in 55.37s with 0 duplicate groups and 0 extra rows.",
+      "Haar wavelet retained top 25% (8 of 32) coefficients with RMSE 528,544.34 units on daily revenue.",
+      "Log1p price transformation reduced skewness from +2.303 to -0.312 across 92,586 sampled sessions."
+    ],
+    "technical_details": [
+      "Audit artifact: exact_audit.json (42,349,874 rows x 16 cols)",
+      "Preprocessing outputs: bin_smoothing.csv, daily_haar.csv, session_cube.csv",
+      "Saved HDFS models verified: user_features_corrected, pca_user_features_7, K=2 & K=3 clusters"
+    ],
+    "related_route": "/data-pipeline"
+  },
+  {
+    "step_number": 12,
+    "title": "Frequent Pattern Mining, Condensed Sets & LSH",
+    "phase_label": "Phase 9: Pattern Discovery",
+    "summary": "Evaluated 7 exact frequent itemset algorithms, A-Close closed generators, Pincer-Search maximal frontiers, and 96-permutation MinHash/LSH similarity across 483,608 purchase sessions.",
+    "key_points": [
+      "All 7 miners (Apriori, FP-Growth, DIC, DHP, Reduction, Eclat, Partitioning) agreed identically across 30 scenarios.",
+      "Kept the 483,608-session completion cohort strictly separated from the earlier archived association_mining run.",
+      "MinHash (24 bands x 4 rows) approximated exact Jaccard similarity across 190 category-basket pairs."
+    ],
+    "technical_details": [
+      "Cohort: 483,608 purchase sessions with known main_category",
+      "Condensed miners: A-Close (Galois closure) and Pincer-Search (bidirectional frontier)",
+      "Rule metrics: support, confidence, lift, leverage, and conviction"
+    ],
+    "related_route": "/pattern-mining"
+  },
+  {
+    "step_number": 13,
+    "title": "Supervised Classification, Evolution & Neural Networks",
+    "phase_label": "Phase 9: Predictive & Bio-Inspired ML",
+    "summary": "Benchmarked 12 classifiers on 92,521 chronologically split first-event sessions (6.68% test positive prevalence), plus Binary GA, EVO-Tree, Bucket Brigade LCS, and 23-16-1 MLFF pruning.",
+    "key_points": [
+      "Chronological split (Train < Oct 20, Valid Oct 20-25, Test >= Oct 26) prevents temporal leakage.",
+      "Categorical Naive Bayes achieved top test AP (0.1082) and CART achieved top ROC-AUC (0.6312).",
+      "23-16-1 MLFF achieved minimum weighted MSE at epoch 14; 20% magnitude pruning cut weights from 384 to 307."
+    ],
+    "technical_details": [
+      "Classifiers: Constant, ID3, C4.5-style, SLIQ-style, CART, Cat NB, Gaussian NB, GA-GNB, EVO-Tree, LCS, MLFF, MLFF pruned",
+      "Evolution: GA Schema 1001* tracking & 18,000-step Bucket Brigade credit trace",
+      "Neural verification: gradient check error 2.005e-12 and 2-hidden-unit XOR gate"
+    ],
+    "related_route": "/ml-insights"
+  },
+  {
+    "step_number": 14,
+    "title": "Sample-Based Hierarchical & Density Clustering",
+    "phase_label": "Phase 8 & 9: Advanced Clustering",
+    "summary": "Compared 6 clustering methods on a deterministic 2,500-user HDFS sample (single, complete, average linkage, bisecting K-Means, K-Means, DBSCAN) plus 8 verified distance metrics.",
+    "key_points": [
+      "Single and average linkages exhibited chaining singletons while Complete/Divisive balanced cohort sizes.",
+      "DBSCAN parameter grid (12 runs) selected min_points=10, eps=2.174 (97.56% coverage, 61 noise, silhouette 0.4066).",
+      "Kept strictly distinct from the 3,021,434-user full-population K=2 segmentation."
+    ],
+    "technical_details": [
+      "Sample cohort: 2,500 users ordered by xxhash64(user_id) across 10 log1p-scaled features",
+      "Linkage outputs: 2,499 merges per linkage, K=2..8 lifetimes, and top-16 truncated dendrograms",
+      "Distance trace fixtures: L1, L2, L-inf, Jaccard, Angular cosine, Hamming, Levenshtein, Indel"
+    ],
+    "related_route": "/customer-intelligence"
+  },
+  {
+    "step_number": 15,
+    "title": "Pure TypeScript Client-Side Purchase Prediction",
+    "phase_label": "Phase 10: Portable Inference",
+    "summary": "Translated the Python CART and Categorical Naive Bayes scoring engine into pure TypeScript using predictor.json, achieving 1e-12 numerical parity with zero backend runtime.",
+    "key_points": [
+      "Evaluates price, UTC hour, weekday, first action (view/cart), category, and brand directly in the browser.",
+      "Exposes engineered feature vectors, validation-selected thresholds, and full CART decision paths.",
+      "Verified against 54 Python golden parity fixtures covering cut boundaries, unseen categories, and out-of-range prices."
+    ],
+    "technical_details": [
+      "Portable model artifact: predictor.json (7.5 kB)",
+      "Scoring parity tolerance: <= 1e-12 vs dashboard/prediction.py",
+      "Deployment: 100% static SPA compatible with Vite + Vercel"
+    ],
+    "related_route": "/purchase-predictor"
   }
 ]
